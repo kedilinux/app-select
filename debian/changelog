@@ -1,0 +1,19 @@
+app-select-antix (0.1.2) unstable; urgency=medium
+
+  * Forgot to add header information. Now added some.
+
+ -- anticapitalista <antix@operamail.com>  Mon, 22 Jul 2019 16:55:58 +0100
+
+app-select-antix (0.1.1) unstable; urgency=medium
+
+  * move from box containers to grid layout
+  * Removed fixed column width to allow side scrolling when column text is too wide for window
+
+ -- anticapitalista <antix@operamail.com>  Sun, 14 Jul 2019 00:52:24 +0100
+
+app-select-antix (0.1.0) unstable; urgency=medium
+
+  * initial build
+
+ -- anticapitalista <antix@operamail.com>  Sun, 7 Jul 2019 14:30:28 +0300
+

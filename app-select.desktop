@@ -1,0 +1,9 @@
+[Desktop Entry]
+Encoding=UTF-8
+Name=App Select
+Comment=Quick applications search
+Exec=/usr/local/bin/app-select
+Icon=gnome-searchtool
+Terminal=false
+Type=Application
+Categories=System;
