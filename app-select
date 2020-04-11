@@ -7,6 +7,7 @@
 #         via gtk/xdg and select that application for use in other 
 #         applications or execute directly as an app launcher
 #License: gplv3
+#Todo: add an option to autoselect and return information if passed a desktop file like app-select --select --item="/path/to/file.desktop"
 
 import gi
 gi.require_version('Gtk', '3.0')
@@ -20,6 +21,8 @@ import re
 #import subprocess
 import getopt
 import sys
+import gettext
+gettext.install("app-select", "/usr/share/locale")
 
 apps = Gio.app_info_get_all()
 
@@ -36,7 +39,7 @@ switchstate=False
 class mainWindow(Gtk.Window):
     def buildsearch(self):
         self.searchentry.set_text("")
-        self.searchentry.set_placeholder_text("Type to filter...")
+        self.searchentry.set_placeholder_text(_("Type to filter..."))
         self.searchentry.grab_focus()
         
     def clearsearch(self,widget):
@@ -88,7 +91,7 @@ class mainWindow(Gtk.Window):
             appicon = model.get_value(tree_iter,7)
             
             if pselect:
-                print(str(filename)+"|"+str(appname)+"|"+str(appexec)+"|"+str(appterm)+"|"+str(appicon))
+                print(str(filename)+'|'+str(appname)+'|'+str(appexec)+'|'+str(appterm)+'|'+str(appicon))
                 Gtk.main_quit()
             else:
                 if appterm:
@@ -171,7 +174,7 @@ class mainWindow(Gtk.Window):
         renderer = Gtk.CellRendererPixbuf()
         column = Gtk.TreeViewColumn("", renderer, pixbuf=0)
         self.treeview.append_column(column)
-        for i, column_title in enumerate(["Info", "Name", "Description", "Exec"]):
+        for i, column_title in enumerate([_("Info"), _("Name"), _("Description"), _("Exec")]):
             renderer = Gtk.CellRendererText()
             column = Gtk.TreeViewColumn(column_title, renderer, text=i+1)
             column.set_resizable(True)
@@ -195,7 +198,7 @@ class mainWindow(Gtk.Window):
         Gtk.Window.__init__(self)
         self.set_size_request(640,480)
         self.set_border_width(10)
-        self.set_title(" App Select ")
+        self.set_title(_(" App Select "))
         self.show()
     
         grid = Gtk.Grid()
@@ -203,7 +206,7 @@ class mainWindow(Gtk.Window):
         grid.show()
         
         label = Gtk.Label()
-        label.set_text("Search / Filter: ")
+        label.set_text(_("Search / Filter: "))
         grid.attach(label, 1, 1, 1, 1)
         label.show()
         
@@ -217,7 +220,7 @@ class mainWindow(Gtk.Window):
         grid.attach(searchhbox, 3, 1, 1, 1)
         searchhbox.show()
         
-        categories = ["All",  "Name Only", "Description Only", "Exec Only"]
+        categories = [_("All"),  _("Name Only"), _("Description Only"), _("Exec Only")]
         self.searchcombo = Gtk.ComboBoxText()
         self.searchcombo.set_entry_text_column(0)
         searchhbox.pack_start(self.searchcombo, 1,1,1)
@@ -226,8 +229,8 @@ class mainWindow(Gtk.Window):
         self.searchcombo.set_active(0)
         self.searchcombo.show()
         
-        clearmessage = Gtk.Button.new_from_icon_name(Gtk.STOCK_CLEAR, 1)
-        #clearmessage.set_label("Clear")
+        clearmessage = Gtk.Button.new_from_icon_name("gtk-clear", Gtk.IconSize(1))
+        #clearmessage.set_label(_("Clear"))
         clearmessage.connect("clicked", self.clearsearch)
         searchhbox.pack_start(clearmessage, 1,1,1)
         clearmessage.show()
@@ -238,7 +241,7 @@ class mainWindow(Gtk.Window):
         self.filter_message_box.hide()
         
         filter_message = Gtk.Label()
-        filter_message.set_text("\nDisplaying filtered results\n")
+        filter_message.set_text(_("\nDisplaying filtered results\n"))
         filter_message.set_hexpand(True)
         self.filter_message_box.add(filter_message)
         filter_message.show()
@@ -254,7 +257,7 @@ class mainWindow(Gtk.Window):
         switchbox.show()
         
         label = Gtk.Label()
-        label.set_text("  Display Columns  ")
+        label.set_text(_("  Display Columns  "))
         switchbox.pack_start(label, 0, 0, 0)
         label.show() 
         
@@ -285,15 +288,15 @@ class mainWindow(Gtk.Window):
         grid.attach(buttonbox, 3, 4, 1, 1)
         buttonbox.show()
         
-        select = Gtk.Button.new_from_icon_name(Gtk.STOCK_APPLY, 1)
-        #select.set_label("Apply")
+        select = Gtk.Button.new_from_icon_name("gtk-select", Gtk.IconSize(1))
+        #select.set_label(_("Select"))
         select.connect("clicked", self.run_button)
         buttonbox.pack_start(select,0,0,0) 
         select.set_can_default(True)
         select.grab_default()
 
-        run = Gtk.Button.new_from_icon_name(Gtk.STOCK_EXECUTE, 1)
-        #run.set_label("Run")
+        run = Gtk.Button.new_from_icon_name("gtk-execute", Gtk.IconSize(1))
+        #run.set_label(_("Execute"))
         run.connect("clicked", self.run_button)
         buttonbox.pack_start(run,0,0,0) 
         run.set_can_default(True)
@@ -307,21 +310,21 @@ class mainWindow(Gtk.Window):
             run.show()
             select.hide()
         
-        close = Gtk.Button.new_from_icon_name(Gtk.STOCK_CLOSE, 1)
-        #close.set_label("Close")
+        close = Gtk.Button.new_from_icon_name("gtk-close", Gtk.IconSize(1))
+        #close.set_label(_("Close"))
         close.connect("clicked", lambda w: Gtk.main_quit())
         buttonbox.add(close)
         close.show()
         
 
 def print_usage(exit_code = 1):
-  print( """Usage: """+sys.argv[0]+""" [options]
+  print ("""Usage: %s [options]
 Options:        
   --help (--h | --H | --?)                       print this help and exit
   --select (--s | --S)                           makes changes for program selection vs execution
                                                  Output as:
                                                  Desktop File | App Name | App Command | Is Terminal App | App Icon
-""") 
+""" % sys.argv[0])
   sys.exit(exit_code)
 
 try: opts, args = getopt.getopt(sys.argv[1:], "", 
