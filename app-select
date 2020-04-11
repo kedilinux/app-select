@@ -1,6 +1,6 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 #Name: app-select
-#Version: 1.0
+#Version: 1.1
 #Depends: python, Gtk, python-xdg
 #Author: Dave (david@daveserver.info)
 #Purpose: List as many applications installed on the machine as possible 
@@ -30,6 +30,8 @@ term_app = 'desktop-defaults-run -t '
 icon_size = 48
 #Change below to set icon for when an icon is missing / cannot be found for the entry
 missing_icon = "gtk-missing-image"
+#Set the default state of the show all columns switch
+switchstate=False
 
 class mainWindow(Gtk.Window):
     def buildsearch(self):
@@ -83,9 +85,10 @@ class mainWindow(Gtk.Window):
             appexec = re.sub(r'%.*', '', appexec)
             filename = model.get_value(tree_iter,5)
             appterm = model.get_value(tree_iter,6)
+            appicon = model.get_value(tree_iter,7)
             
             if pselect:
-                print str(filename)+"|"+str(appname)+"|"+str(appexec)+"|"+str(appterm)
+                print(str(filename)+"|"+str(appname)+"|"+str(appexec)+"|"+str(appterm)+"|"+str(appicon))
                 Gtk.main_quit()
             else:
                 if appterm:
@@ -93,17 +96,7 @@ class mainWindow(Gtk.Window):
                 else:
                     os.system(appexec+" > /dev/null 2>&1 &")
     
-    def add_item(self, store, filename, iftype):
-        appexec = DesktopEntry(filename).getExec()
-        appname = iftype+DesktopEntry(filename).getName()
-        appicon = DesktopEntry(filename).getIcon()
-        appdesc = DesktopEntry(filename).getComment()
-        appterm = DesktopEntry(filename).getTerminal()
-        appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\n"
-        
-        if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
-        if appicon == "": appicon = missing_icon
-        
+    def get_icon(self,appicon):
         if os.path.isfile(appicon):
             icon = appicon
         else:
@@ -130,14 +123,31 @@ class mainWindow(Gtk.Window):
             icon_info = icon_theme.lookup_icon(missing_icon, icon_size, 0)
             icon = icon_info.get_filename()
             pixbuf = GdkPixbuf.Pixbuf.new_from_file(icon)
+
+        return pixbuf,icon
+
+    def add_item(self, store, filename, iftype):
+        appexec = DesktopEntry(filename).getExec()
+        appname = iftype+DesktopEntry(filename).getName()
+        appicon = DesktopEntry(filename).getIcon()
+        appdesc = DesktopEntry(filename).getComment()
+        appterm = DesktopEntry(filename).getTerminal()
+        appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\n"
+        
+        if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
+        if appicon == "": appicon = missing_icon
+        
+        iconinfo=self.get_icon(appicon)
+        pixbuf=iconinfo[0]
+        icon=iconinfo[1]
             
         pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
-        store.append([pixbuf, appcomb, appname, appdesc, appexec, filename, appterm])
+        store.append([pixbuf, appcomb, appname, appdesc, appexec, filename, appterm, icon])
         store.set_sort_column_id(1,0)
     
-    def make_list(self):
+    def make_store(self):
         count = 0
-        store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,bool)
+        self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,bool,str)
         
         #Disabled for now:
         #Can test / preview by uncommenting the below lines / for statements
@@ -155,21 +165,9 @@ class mainWindow(Gtk.Window):
         
         for name in apps:
             filename = name.get_filename()
-            self.add_item(store, filename, '')
-
+            self.add_item(self.store, filename, '')
         
-        self.filter = store.filter_new()
-        self.filter.set_visible_func(self.visible_cb)
-        self.searchentry.connect("changed", self.refresh_filter)
-        self.searchentry.connect("activate", self.run_button)
-        self.searchcombo.connect("changed", self.refresh_filter)
-        
-        self.treeview = Gtk.TreeView.new_with_model(self.filter)
-        self.treeview.connect("row-activated", self.run)
-        self.treeview.set_rules_hint(True)
-        self.treeview.set_headers_visible(False)
-        self.treeview.set_enable_search(False)
-        
+    def fill_treeview(self):
         renderer = Gtk.CellRendererPixbuf()
         column = Gtk.TreeViewColumn("", renderer, pixbuf=0)
         self.treeview.append_column(column)
@@ -177,12 +175,21 @@ class mainWindow(Gtk.Window):
             renderer = Gtk.CellRendererText()
             column = Gtk.TreeViewColumn(column_title, renderer, text=i+1)
             column.set_resizable(True)
-            if i >= 1: column.set_visible(False)
+            if self.switch.get_active() == False and i == 0 : 
+                column.set_visible(True)
+                self.treeview.set_headers_visible(False)
+            elif self.switch.get_active() == True and i != 0 : 
+                column.set_visible(True)
+                column.set_fixed_width(300)
+                self.treeview.set_headers_visible(True)
+            else:
+                column.set_visible(False)
             self.treeview.append_column(column)
-
-        self.sw.add(self.treeview)
-        self.treeview.show()
-
+        
+    def display_rows(self, widget, switchstate):
+        for i in self.treeview.get_columns():
+            self.treeview.remove_column(i)
+        self.fill_treeview()
 
     def __init__(self):
         Gtk.Window.__init__(self)
@@ -195,7 +202,8 @@ class mainWindow(Gtk.Window):
         self.add(grid)
         grid.show()
         
-        label = Gtk.Label("Search / Filter: ")
+        label = Gtk.Label()
+        label.set_text("Search / Filter: ")
         grid.attach(label, 1, 1, 1, 1)
         label.show()
         
@@ -218,7 +226,8 @@ class mainWindow(Gtk.Window):
         self.searchcombo.set_active(0)
         self.searchcombo.show()
         
-        clearmessage = Gtk.Button(stock=Gtk.STOCK_CLEAR)
+        clearmessage = Gtk.Button.new_from_icon_name(Gtk.STOCK_CLEAR, 1)
+        #clearmessage.set_label("Clear")
         clearmessage.connect("clicked", self.clearsearch)
         searchhbox.pack_start(clearmessage, 1,1,1)
         clearmessage.show()
@@ -228,7 +237,8 @@ class mainWindow(Gtk.Window):
         self.filter_message_box.override_background_color(Gtk.StateType.NORMAL, Gdk.RGBA(1,0.5,0.5,0.5))
         self.filter_message_box.hide()
         
-        filter_message = Gtk.Label("\nDisplaying filtered results\n")
+        filter_message = Gtk.Label()
+        filter_message.set_text("\nDisplaying filtered results\n")
         filter_message.set_hexpand(True)
         self.filter_message_box.add(filter_message)
         filter_message.show()
@@ -239,19 +249,51 @@ class mainWindow(Gtk.Window):
         self.sw.set_vexpand(True)
         self.sw.show()
         
-        self.make_list()
+        switchbox = Gtk.HBox()
+        grid.attach(switchbox, 1, 4, 2, 1)
+        switchbox.show()
+        
+        label = Gtk.Label()
+        label.set_text("  Display Columns  ")
+        switchbox.pack_start(label, 0, 0, 0)
+        label.show() 
+        
+        self.switch = Gtk.Switch()
+        self.switch.set_size_request(75,30)
+        self.switch.connect("notify::active", self.display_rows)
+        self.switch.set_state(switchstate)
+        switchbox.pack_start(self.switch, 0, 0, 0)
+        self.switch.show()
+        
+        self.make_store()
+        
+        self.filter = self.store.filter_new()
+        self.filter.set_visible_func(self.visible_cb)
+        self.searchentry.connect("changed", self.refresh_filter)
+        self.searchentry.connect("activate", self.run_button)
+        self.searchcombo.connect("changed", self.refresh_filter)
+        
+        self.treeview = Gtk.TreeView.new_with_model(self.filter)
+        self.treeview.connect("row-activated", self.run)
+        #self.treeview.set_rules_hint(True)
+        self.treeview.set_enable_search(False)
+        self.fill_treeview()
+        self.sw.add(self.treeview)
+        self.treeview.show()
 
         buttonbox = Gtk.HButtonBox()
         grid.attach(buttonbox, 3, 4, 1, 1)
         buttonbox.show()
         
-        select = Gtk.Button(stock=Gtk.STOCK_APPLY)
+        select = Gtk.Button.new_from_icon_name(Gtk.STOCK_APPLY, 1)
+        #select.set_label("Apply")
         select.connect("clicked", self.run_button)
         buttonbox.pack_start(select,0,0,0) 
         select.set_can_default(True)
         select.grab_default()
 
-        run = Gtk.Button(stock=Gtk.STOCK_EXECUTE)
+        run = Gtk.Button.new_from_icon_name(Gtk.STOCK_EXECUTE, 1)
+        #run.set_label("Run")
         run.connect("clicked", self.run_button)
         buttonbox.pack_start(run,0,0,0) 
         run.set_can_default(True)
@@ -265,17 +307,21 @@ class mainWindow(Gtk.Window):
             run.show()
             select.hide()
         
-        close = Gtk.Button(stock=Gtk.STOCK_CLOSE)
+        close = Gtk.Button.new_from_icon_name(Gtk.STOCK_CLOSE, 1)
+        #close.set_label("Close")
         close.connect("clicked", lambda w: Gtk.main_quit())
         buttonbox.add(close)
         close.show()
+        
 
 def print_usage(exit_code = 1):
-  print """Usage: %s [options]
+  print( """Usage: """+sys.argv[0]+""" [options]
 Options:        
   --help (--h | --H | --?)                       print this help and exit
-  --select (--s | --S)                          makes changes for program selection vs execution
-""" % sys.argv[0]
+  --select (--s | --S)                           makes changes for program selection vs execution
+                                                 Output as:
+                                                 Desktop File | App Name | App Command | Is Terminal App | App Icon
+""") 
   sys.exit(exit_code)
 
 try: opts, args = getopt.getopt(sys.argv[1:], "", 
