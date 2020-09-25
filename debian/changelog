@@ -1,3 +1,10 @@
+app-select-antix (1.0.0) unstable; urgency=medium
+
+  * python3 port - thanks Dave
+  * bumped version
+
+ -- anticapitalista <antix@operamail.com>  Sun, 09 Aug 2020 20:04:49 +0300
+
 app-select-antix (0.1.2) unstable; urgency=medium
 
   * Forgot to add header information. Now added some.
