@@ -8,5 +8,5 @@ Homepage: https://gitlab.com/antiX-Dave/app-select
 
 Package: app-select-antix
 Architecture: all
-Depends: gir1.2-gtk-3.0, python3-gi, python3-xdg
+Depends: gir1.2-gtk-3.0, python3-gi, python3-xdg, python3
 Description: Quick search for installed apps   
