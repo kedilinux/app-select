@@ -86,12 +86,13 @@ class mainWindow(Gtk.Window):
             appname = model.get_value(tree_iter,2)
             appexec = model.get_value(tree_iter,4)
             appexec = re.sub(r'%.*', '', appexec)
-            filename = model.get_value(tree_iter,5)
-            appterm = model.get_value(tree_iter,6)
-            appicon = model.get_value(tree_iter,7)
+            appcategories = model.get_value(tree_iter,5)
+            filename = model.get_value(tree_iter,6)
+            appterm = model.get_value(tree_iter,7)
+            appicon = model.get_value(tree_iter,8)
             
             if pselect:
-                print(str(filename)+'|'+str(appname)+'|'+str(appexec)+'|'+str(appterm)+'|'+str(appicon))
+                print(str(filename)+'|'+str(appname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(appicon))
                 Gtk.main_quit()
             else:
                 if appterm:
@@ -135,7 +136,12 @@ class mainWindow(Gtk.Window):
         appicon = DesktopEntry(filename).getIcon()
         appdesc = DesktopEntry(filename).getComment()
         appterm = DesktopEntry(filename).getTerminal()
-        appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\n"
+        appcategories = DesktopEntry(filename).getCategories()
+        appcategories = str(appcategories)
+        appcategories = appcategories.replace("'", "").replace("[", "").replace("]", "")
+        if not (appcategories):
+            appcategories = 'Accessories'
+        appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
         
         if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
         if appicon == "": appicon = missing_icon
@@ -145,12 +151,12 @@ class mainWindow(Gtk.Window):
         icon=iconinfo[1]
             
         pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
-        store.append([pixbuf, appcomb, appname, appdesc, appexec, filename, appterm, icon])
+        store.append([pixbuf, appcomb, appname, appdesc, appexec, appcategories, filename, appterm, icon])
         store.set_sort_column_id(1,0)
     
     def make_store(self):
         count = 0
-        self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,bool,str)
+        self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,str,bool,str)
         
         #Disabled for now:
         #Can test / preview by uncommenting the below lines / for statements
@@ -174,7 +180,7 @@ class mainWindow(Gtk.Window):
         renderer = Gtk.CellRendererPixbuf()
         column = Gtk.TreeViewColumn("", renderer, pixbuf=0)
         self.treeview.append_column(column)
-        for i, column_title in enumerate([_("Info"), _("Name"), _("Description"), _("Exec")]):
+        for i, column_title in enumerate([_("Info"), _("Name"), _("Description"), _("Exec"),_("Categories")]):
             renderer = Gtk.CellRendererText()
             column = Gtk.TreeViewColumn(column_title, renderer, text=i+1)
             column.set_resizable(True)
@@ -220,7 +226,7 @@ class mainWindow(Gtk.Window):
         grid.attach(searchhbox, 3, 1, 1, 1)
         searchhbox.show()
         
-        categories = [_("All"),  _("Name Only"), _("Description Only"), _("Exec Only")]
+        categories = [_("All"),  _("Name Only"), _("Description Only"), _("Exec Only"),_("Categories Only")]
         self.searchcombo = Gtk.ComboBoxText()
         self.searchcombo.set_entry_text_column(0)
         searchhbox.pack_start(self.searchcombo, 1,1,1)
