@@ -32,7 +32,7 @@ term_app = 'desktop-defaults-run -t '
 #Change below to use a different icon size
 icon_size = 48
 #Change below to set icon for when an icon is missing / cannot be found for the entry
-missing_icon = "gtk-missing-image"
+missing_icon = "application-x-executable"
 #Set the default state of the show all columns switch
 switchstate=False
 
