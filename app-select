@@ -134,7 +134,7 @@ class mainWindow(Gtk.Window):
             
             if fill == "cpd":
                 try: 
-                    os.system("cp %s %s" % ((filename),(os.environ['HOME']+"/Desktop")))
+                    os.system("cp %s %s && chmod 744 %s" % ((filename),(os.environ['HOME']+"/Desktop"),(os.environ['HOME']+"/Desktop/"+os.path.basename(filename))))
                 except:
                     Error(appname + _(" could not be copied to the desktop"))
                 else:
