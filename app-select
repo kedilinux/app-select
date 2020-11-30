@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #Name: app-select
-#Version: 1.1
+#Version: 1.2
 #Depends: python, Gtk, python-xdg
 #Author: Dave (david@daveserver.info)
 #Purpose: List as many applications installed on the machine as possible 
@@ -32,9 +32,26 @@ term_app = 'desktop-defaults-run -t '
 #Change below to use a different icon size
 icon_size = 48
 #Change below to set icon for when an icon is missing / cannot be found for the entry
-missing_icon = "gtk-missing-image"
+missing_icon = "application-x-executable"
 #Set the default state of the show all columns switch
 switchstate=False
+
+class Success:
+    def __init__(self, success):
+        dlg = Gtk.MessageDialog(parent=None, flags=0, message_type=Gtk.MessageType.INFO, buttons=Gtk.ButtonsType.OK, text="Success")
+        dlg.set_title(_("Successfully updated"))
+        dlg.format_secondary_text(success)
+        dlg.set_keep_above(True) # note: set_transient_for() is ineffective!
+        dlg.run()
+        dlg.destroy()
+        
+class Error:
+    def __init__(self, error):
+        dlg = Gtk.MessageDialog(parent=None, flags=0, message_type=Gtk.MessageType.ERROR, buttons=Gtk.ButtonsType.OK, text="Error")
+        dlg.set_title(_("Failed to updated"))
+        dlg.format_secondary_text(error)
+        dlg.run()
+        dlg.destroy()
 
 class mainWindow(Gtk.Window):
     def buildsearch(self):
@@ -77,6 +94,30 @@ class mainWindow(Gtk.Window):
     
     def run_button(self, test):
         self.run(self,"","")
+        
+    def on_click(self, widget, event):
+        if event.button == 3:
+            options_menu = Gtk.Menu()
+            options_menu.popup(None, None, None, None, event.button, event.time)
+            options_menu.show()
+            
+            menu_desktop = Gtk.MenuItem.new()
+            menu_desktop.set_label(_("Add to Desktop"))
+            menu_desktop.connect("activate", self.run, "cpd", "")
+            options_menu.append(menu_desktop)
+            menu_desktop.show()
+            
+            menu_personal = Gtk.MenuItem.new()
+            menu_personal.set_label(_("Add to Personal Menu"))
+            menu_personal.connect("activate", self.run, "cpp", "")
+            options_menu.append(menu_personal)
+            menu_personal.show()
+            
+            menu_run = Gtk.MenuItem.new()
+            menu_run.set_label(_("Run Program"))
+            menu_run.connect("activate", self.run, "", "")
+            options_menu.append(menu_run)
+            menu_run.show()
             
     def run(self, test, fill, fill2):
         tree_selection = self.treeview.get_selection()
@@ -86,12 +127,44 @@ class mainWindow(Gtk.Window):
             appname = model.get_value(tree_iter,2)
             appexec = model.get_value(tree_iter,4)
             appexec = re.sub(r'%.*', '', appexec)
-            filename = model.get_value(tree_iter,5)
-            appterm = model.get_value(tree_iter,6)
-            appicon = model.get_value(tree_iter,7)
+            appcategories = model.get_value(tree_iter,5)
+            filename = model.get_value(tree_iter,6)
+            appterm = model.get_value(tree_iter,7)
+            appicon = model.get_value(tree_iter,8)
+            
+            if fill == "cpd":
+                try: 
+                    os.system("cp %s %s && chmod 744 %s" % ((filename),(os.environ['HOME']+"/Desktop"),(os.environ['HOME']+"/Desktop/"+os.path.basename(filename))))
+                except:
+                    Error(appname + _(" could not be copied to the desktop"))
+                else:
+                    Success(appname + _(" has been copied to the desktop"))
+                break
+            
+            if fill == "cpp":
+                if not os.path.exists(os.environ['HOME']+"/.local/share/applications/TCM/"):
+                    os.makedirs(os.environ['HOME']+"/.local/share/applications/TCM/")
+                try: 
+                    WRITE_FILE=(os.environ['HOME']+"/.local/share/applications/TCM/"+os.path.basename(filename))
+                    text = open((WRITE_FILE), "w");text.write("");text.close()
+                    text = open((WRITE_FILE), "a")
+                    for line in open(filename, "r"):
+                        if "#" not in line:
+                            if re.search(r'^%s=' % "Categories", line):
+                                text.write ("Categories=X-Personal;\n") 
+                            else:
+                                text.write (line) 
+                        else:
+                            text.write (line) 
+                    text.close()        
+                except:
+                    Error(appname + _(" could not be copied to the personal menu"))
+                else:
+                    Success(appname + _(" has been copied to the personal menu"))
+                break
             
             if pselect:
-                print(str(filename)+'|'+str(appname)+'|'+str(appexec)+'|'+str(appterm)+'|'+str(appicon))
+                print(str(filename)+'|'+str(appname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(appicon))
                 Gtk.main_quit()
             else:
                 if appterm:
@@ -135,7 +208,12 @@ class mainWindow(Gtk.Window):
         appicon = DesktopEntry(filename).getIcon()
         appdesc = DesktopEntry(filename).getComment()
         appterm = DesktopEntry(filename).getTerminal()
-        appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\n"
+        appcategories = DesktopEntry(filename).getCategories()
+        appcategories = str(appcategories)
+        appcategories = appcategories.replace("'", "").replace("[", "").replace("]", "")
+        if not (appcategories):
+            appcategories = 'Accessories'
+        appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
         
         if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
         if appicon == "": appicon = missing_icon
@@ -145,12 +223,12 @@ class mainWindow(Gtk.Window):
         icon=iconinfo[1]
             
         pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
-        store.append([pixbuf, appcomb, appname, appdesc, appexec, filename, appterm, icon])
+        store.append([pixbuf, appcomb, appname, appdesc, appexec, appcategories, filename, appterm, icon])
         store.set_sort_column_id(1,0)
     
     def make_store(self):
         count = 0
-        self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,bool,str)
+        self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,str,bool,str)
         
         #Disabled for now:
         #Can test / preview by uncommenting the below lines / for statements
@@ -174,7 +252,7 @@ class mainWindow(Gtk.Window):
         renderer = Gtk.CellRendererPixbuf()
         column = Gtk.TreeViewColumn("", renderer, pixbuf=0)
         self.treeview.append_column(column)
-        for i, column_title in enumerate([_("Info"), _("Name"), _("Description"), _("Exec")]):
+        for i, column_title in enumerate([_("Info"), _("Name"), _("Description"), _("Exec"),_("Categories")]):
             renderer = Gtk.CellRendererText()
             column = Gtk.TreeViewColumn(column_title, renderer, text=i+1)
             column.set_resizable(True)
@@ -220,7 +298,7 @@ class mainWindow(Gtk.Window):
         grid.attach(searchhbox, 3, 1, 1, 1)
         searchhbox.show()
         
-        categories = [_("All"),  _("Name Only"), _("Description Only"), _("Exec Only")]
+        categories = [_("All"),  _("Name Only"), _("Description Only"), _("Exec Only"),_("Categories Only")]
         self.searchcombo = Gtk.ComboBoxText()
         self.searchcombo.set_entry_text_column(0)
         searchhbox.pack_start(self.searchcombo, 1,1,1)
@@ -278,6 +356,7 @@ class mainWindow(Gtk.Window):
         
         self.treeview = Gtk.TreeView.new_with_model(self.filter)
         self.treeview.connect("row-activated", self.run)
+        self.treeview.connect("button-release-event", self.on_click)
         #self.treeview.set_rules_hint(True)
         self.treeview.set_enable_search(False)
         self.fill_treeview()
