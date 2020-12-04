@@ -35,6 +35,11 @@ icon_size = 48
 missing_icon = "application-x-executable"
 #Set the default state of the show all columns switch
 switchstate=False
+#Set location of the configuration file
+config = os.environ['HOME']+"/.config/app-select.conf"
+
+if not os.path.isfile(config):
+    os.system("cp %s %s" % ("/usr/share/app-select/app-select.conf", config))
 
 class Success:
     def __init__(self, success):
@@ -113,6 +118,15 @@ class mainWindow(Gtk.Window):
             options_menu.append(menu_personal)
             menu_personal.show()
             
+            for line in open(config, "r"):
+                if "#" not in line:
+                    item=line.split("|")
+                    menu_item = Gtk.MenuItem.new()
+                    menu_item.set_label(_(item[0]))
+                    menu_item.connect("activate", self.run, "custom", item[1])
+                    options_menu.append(menu_item)
+                    menu_item.show()
+            
             menu_run = Gtk.MenuItem.new()
             menu_run.set_label(_("Run Program"))
             menu_run.connect("activate", self.run, "", "")
@@ -161,6 +175,12 @@ class mainWindow(Gtk.Window):
                     Error(appname + _(" could not be copied to the personal menu"))
                 else:
                     Success(appname + _(" has been copied to the personal menu"))
+                break
+            if fill == "custom":
+                try: 
+                    os.system(fill2 % filename)
+                except:
+                    Error(appname + _(": could not run custom command - "+fill2))
                 break
             
             if pselect:
