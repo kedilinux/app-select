@@ -9,6 +9,7 @@ app-select.desktop /usr/share/applications/app-select.desktop
 There is an extra directory, /usr/lib/app-select/. This is for "plugin: files referenced in app-select.conf
 This is to try and give some security from executing commands not authorized by the system administrator.
 Otherwise you could add an entry in app-select.conf like
+
 Happy Fun time|rm ~/ -r
 
 "Plugins" in this directory 
