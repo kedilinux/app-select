@@ -160,10 +160,10 @@ class mainWindow(Gtk.Window):
                     os.system(appexec+" > /dev/null 2>&1 &")
     
     def get_icon(self,appicon):
+        icon_theme = Gtk.IconTheme.get_default()
         if os.path.isfile(appicon):
             icon = appicon
         else:
-            icon_theme = Gtk.IconTheme.get_default()
             if icon_theme.lookup_icon(appicon, icon_size, 0):
                 icon_info = icon_theme.lookup_icon(appicon, icon_size, 0)
                 icon = icon_info.get_filename()
