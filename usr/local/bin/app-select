@@ -106,6 +106,12 @@ class mainWindow(Gtk.Window):
             options_menu.popup(None, None, None, None, event.button, event.time)
             options_menu.show()
             
+            menu_run = Gtk.MenuItem.new()
+            menu_run.set_label(_("Run Program"))
+            menu_run.connect("activate", self.run, "", "")
+            options_menu.append(menu_run)
+            menu_run.show()
+            
             for line in open(config, "r"):
                 if line.strip() and "#" not in line:
                     item=line.split("|")
@@ -115,11 +121,7 @@ class mainWindow(Gtk.Window):
                     options_menu.append(menu_item)
                     menu_item.show()
             
-            menu_run = Gtk.MenuItem.new()
-            menu_run.set_label(_("Run Program"))
-            menu_run.connect("activate", self.run, "", "")
-            options_menu.append(menu_run)
-            menu_run.show()
+            
             
     def run(self, test, fill, fill2):
         tree_selection = self.treeview.get_selection()
@@ -342,7 +344,7 @@ class mainWindow(Gtk.Window):
         self.searchcombo.connect("changed", self.refresh_filter)
         
         self.treeview = Gtk.TreeView.new_with_model(self.filter)
-        self.treeview.connect("row-activated", self.run)
+        self.treeview.connect("row-activated", self.run, "", "")
         self.treeview.connect("button-release-event", self.on_click)
         #self.treeview.set_rules_hint(True)
         self.treeview.set_enable_search(False)
