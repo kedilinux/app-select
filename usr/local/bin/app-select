@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #Name: app-select
-#Version: 1.3
+#Version: 1.4
 #Depends: python, Gtk, python-xdg
 #Author: Dave (david@daveserver.info)
 #Purpose: List as many applications installed on the machine as possible 
@@ -98,7 +98,7 @@ class mainWindow(Gtk.Window):
         return True if search_query in value else False
     
     def run_button(self, test):
-        self.run(self,"","")
+        self.run(self,"","","","")
         
     def on_click(self, widget, event):
         if event.button == 3:
@@ -108,7 +108,7 @@ class mainWindow(Gtk.Window):
             
             menu_run = Gtk.MenuItem.new()
             menu_run.set_label(_("Run Program"))
-            menu_run.connect("activate", self.run, "", "")
+            menu_run.connect("activate", self.run, "", "", "", "")
             options_menu.append(menu_run)
             menu_run.show()
             
@@ -117,13 +117,13 @@ class mainWindow(Gtk.Window):
                     item=line.split("|")
                     menu_item = Gtk.MenuItem.new()
                     menu_item.set_label(_(item[0]))
-                    menu_item.connect("activate", self.run, "custom", item[1])
+                    menu_item.connect("activate", self.run, "", "", "custom", item[1])
                     options_menu.append(menu_item)
                     menu_item.show()
             
             
             
-    def run(self, test, fill, fill2):
+    def run(self, treeview, treecolumn, fill, selection, command):
         tree_selection = self.treeview.get_selection()
         (model, pathlist) = tree_selection.get_selected_rows()
         for i, path in enumerate(pathlist) :
@@ -137,8 +137,8 @@ class mainWindow(Gtk.Window):
             appterm = model.get_value(tree_iter,7)
             appicon = model.get_value(tree_iter,8)
             
-            if fill == "custom":
-                exec_line = fill2
+            if selection == "custom":
+                exec_line = command
                 exec_line = "/usr/lib/app-select/plugins/"+exec_line
                 exec_line = exec_line.replace("%n", str(appname))
                 exec_line = exec_line.replace("%e", str(appexec))
@@ -149,7 +149,7 @@ class mainWindow(Gtk.Window):
                 exec_line = exec_line.replace("%i", str(appicon))
                 exec_line = exec_line.replace("\n", "")
                 if os.system(exec_line) != 0:
-                    Error(appname + _(": could not run custom command\n "+exec_line+"\nBased off function\n "+fill2+"\nRun app-select from terminal for more information\n"))
+                    Error(appname + _(": could not run custom command\n "+exec_line+"\nBased off function\n "+command+"\nRun app-select from terminal for more information\n"))
                 break
             
             if pselect:
@@ -345,6 +345,7 @@ class mainWindow(Gtk.Window):
         
         self.treeview = Gtk.TreeView.new_with_model(self.filter)
         self.treeview.connect("row-activated", self.run, "", "")
+        #self.treeview.connect("row-activated", self.run)
         self.treeview.connect("button-release-event", self.on_click)
         #self.treeview.set_rules_hint(True)
         self.treeview.set_enable_search(False)
