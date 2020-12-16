@@ -1,3 +1,21 @@
+app-select-antix (1.0.3) unstable; urgency=medium
+
+  * Fix bug that caused the enter key to no longer start the selected option
+
+ -- anticapitalista <antix@operamail.com>  Tue, 15 Dec 2020 18:19:38 +0200
+
+app-select-antix (1.0.2) unstable; urgency=medium
+
+  * added full depends to control file
+
+ -- anticapitalista <antix@operamail.com>  Sun, 13 Dec 2020 20:26:16 +0200
+
+app-select-antix (1.0.1) unstable; urgency=medium
+
+  * added plugins directory
+
+ -- anticapitalista <antix@operamail.com>  Sun, 13 Dec 2020 14:53:05 +0200
+
 app-select-antix (1.0.0) unstable; urgency=medium
 
   * python3 port - thanks Dave
