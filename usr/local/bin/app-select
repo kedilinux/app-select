@@ -266,6 +266,13 @@ class mainWindow(Gtk.Window):
         self.set_size_request(640,480)
         self.set_border_width(10)
         self.set_title(_(" App Select "))
+        if desktop:
+            self.set_keep_below(True)
+            self.set_decorated(False)
+            self.stick()
+            self.maximize()
+            self.set_skip_pager_hint(True)
+            self.set_skip_taskbar_hint(True)
         self.show()
     
         grid = Gtk.Grid()
@@ -393,18 +400,20 @@ Options:
   --select (--s | --S)                           makes changes for program selection vs execution
                                                  Output as:
                                                  Desktop File | App Name | App Command | Is Terminal App | App Icon
+  --desktop (--d | --D)                           Run app-select as a desktop launcher
 """ % sys.argv[0])
   sys.exit(exit_code)
 
 try: opts, args = getopt.getopt(sys.argv[1:], "", 
-  ("help", "select"))
+  ("help", "select", "desktop"))
 except getopt.GetoptError: print_usage()
 
 pselect = False
-
+desktop = False
 for o, v in opts:
     if o == "--select": pselect = True 
-    elif o in ("-h", "-H", "-?", "--help"): print_usage(0)
+    elif o in ("--h", "--H", "--?", "--help"): print_usage(0)
+    elif o in ("--d", "--D", "--desktop"): desktop = True
 
 
 win = mainWindow()
@@ -412,3 +421,4 @@ win.connect("delete-event", Gtk.main_quit)
 import signal
 signal.signal(signal.SIGINT, signal.SIG_DFL) # without this, Ctrl+C from parent term is ineffectual
 Gtk.main()
+
