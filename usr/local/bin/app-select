@@ -71,7 +71,7 @@ class mainWindow(Gtk.Window):
         tree_selection.unselect_all()
     
     def refresh_filter(self,widget):
-        self.filter.refilter()
+        self.filtered_store.refilter()
         search_query = self.searchentry.get_text()
         self.treeview.set_cursor(0)
         if search_query != "":
@@ -121,9 +121,9 @@ class mainWindow(Gtk.Window):
                     options_menu.append(menu_item)
                     menu_item.show()
             
-            
-            
     def run(self, treeview, treecolumn, fill, selection, command):
+        if desktop:
+            self.hide()
         tree_selection = self.treeview.get_selection()
         (model, pathlist) = tree_selection.get_selected_rows()
         for i, path in enumerate(pathlist) :
@@ -174,12 +174,6 @@ class mainWindow(Gtk.Window):
                     icon = "/usr/share/pixmaps/"+appicon
                 else:
                     icon = missing_icon
-                #Section to crudely try and find an icon by using locate. Replaces above icon =
-                #    p =  subprocess.Popen(["locate "+appicon],stdout=subprocess.PIPE, shell=True)
-                #    (output, err) = p.communicate()
-                #    last_attempt = output.partition('\n')[0]
-                #    if os.path.isfile(last_attempt):
-                #        icon = last_attempt
                 
         icon = re.sub(r' ','\ ', icon)
         try:
@@ -216,7 +210,7 @@ class mainWindow(Gtk.Window):
         store.set_sort_column_id(1,0)
     
     def make_store(self):
-        count = 0
+        self.store = None
         self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,str,bool,str)
         
         #Disabled for now:
@@ -232,12 +226,18 @@ class mainWindow(Gtk.Window):
         #        filename = item[0]+"/"+"".join(item[2])
         #        self.add_item(store, filename, 'Personal: ')
         
-        
         for name in apps:
             filename = name.get_filename()
             self.add_item(self.store, filename, '')
         
+        store_filter = self.store.filter_new()
+        store_filter.set_visible_func(self.visible_cb)
+        
+        return store_filter
+        
     def fill_treeview(self):
+        self.filtered_store = self.make_store()
+        self.treeview.set_model(self.filtered_store)
         renderer = Gtk.CellRendererPixbuf()
         column = Gtk.TreeViewColumn("", renderer, pixbuf=0)
         self.treeview.append_column(column)
@@ -256,10 +256,34 @@ class mainWindow(Gtk.Window):
                 column.set_visible(False)
             self.treeview.append_column(column)
         
-    def display_rows(self, widget, switchstate):
+    def refresh_treeview(self, widget, switchstate):
         for i in self.treeview.get_columns():
             self.treeview.remove_column(i)
         self.fill_treeview()
+    
+    def toggle_window(self, fill):
+        if self.get_property("visible"):
+            self.hide()
+        else:
+            self.show()
+            self.buildsearch()
+    
+    def status_menu(self, icon, button, time):
+        menu = Gtk.Menu()
+        
+        reload = Gtk.MenuItem()
+        reload.set_label(_("Reload List"))
+        reload.connect("activate", self.refresh_treeview, None)
+        menu.append(reload)
+
+        quit = Gtk.MenuItem()
+        quit.set_label("Quit")
+        quit.connect("activate", lambda w: Gtk.main_quit())
+        menu.append(quit)
+
+        menu.show_all()
+
+        menu.popup(None, None, None, self.statusicon, button, time)
 
     def __init__(self):
         Gtk.Window.__init__(self)
@@ -267,14 +291,20 @@ class mainWindow(Gtk.Window):
         self.set_border_width(10)
         self.set_title(_(" App Select "))
         if desktop:
-            self.set_keep_below(True)
+            self.statusicon = Gtk.StatusIcon()
+            icon_info = self.get_icon("system-search")
+            self.statusicon.set_from_pixbuf(icon_info[0])
+            self.statusicon.connect("activate", self.toggle_window)
+            self.statusicon.connect("popup-menu", self.status_menu)
+            self.set_keep_above(True)
             self.set_decorated(False)
-            self.stick()
             self.maximize()
             self.set_skip_pager_hint(True)
             self.set_skip_taskbar_hint(True)
-        self.show()
-    
+            self.hide()
+        else:
+            self.show()
+        
         grid = Gtk.Grid()
         self.add(grid)
         grid.show()
@@ -287,6 +317,8 @@ class mainWindow(Gtk.Window):
         self.searchentry = Gtk.Entry()
         grid.attach(self.searchentry, 2, 1, 1, 1)
         self.searchentry.set_hexpand(True)
+        self.searchentry.connect("changed", self.refresh_filter)
+        self.searchentry.connect("activate", self.run_button)
         self.buildsearch()
         self.searchentry.show()
         
@@ -301,6 +333,7 @@ class mainWindow(Gtk.Window):
         for category in categories:
             self.searchcombo.append_text(category)
         self.searchcombo.set_active(0)
+        self.searchcombo.connect("changed", self.refresh_filter)
         self.searchcombo.show()
         
         clearmessage = Gtk.Button.new_from_icon_name("gtk-clear", Gtk.IconSize(1))
@@ -337,24 +370,14 @@ class mainWindow(Gtk.Window):
         
         self.switch = Gtk.Switch()
         self.switch.set_size_request(75,30)
-        self.switch.connect("notify::active", self.display_rows)
+        self.switch.connect("notify::active", self.refresh_treeview)
         self.switch.set_state(switchstate)
         switchbox.pack_start(self.switch, 0, 0, 0)
         self.switch.show()
         
-        self.make_store()
-        
-        self.filter = self.store.filter_new()
-        self.filter.set_visible_func(self.visible_cb)
-        self.searchentry.connect("changed", self.refresh_filter)
-        self.searchentry.connect("activate", self.run_button)
-        self.searchcombo.connect("changed", self.refresh_filter)
-        
-        self.treeview = Gtk.TreeView.new_with_model(self.filter)
+        self.treeview = Gtk.TreeView()
         self.treeview.connect("row-activated", self.run, "", "")
-        #self.treeview.connect("row-activated", self.run)
         self.treeview.connect("button-release-event", self.on_click)
-        #self.treeview.set_rules_hint(True)
         self.treeview.set_enable_search(False)
         self.fill_treeview()
         self.sw.add(self.treeview)
@@ -365,19 +388,16 @@ class mainWindow(Gtk.Window):
         buttonbox.show()
         
         select = Gtk.Button.new_from_icon_name("gtk-select", Gtk.IconSize(1))
-        #select.set_label(_("Select"))
         select.connect("clicked", self.run_button)
         buttonbox.pack_start(select,0,0,0) 
         select.set_can_default(True)
         select.grab_default()
 
         run = Gtk.Button.new_from_icon_name("gtk-execute", Gtk.IconSize(1))
-        #run.set_label(_("Execute"))
         run.connect("clicked", self.run_button)
         buttonbox.pack_start(run,0,0,0) 
         run.set_can_default(True)
         run.grab_default()
-
         
         if pselect:
             select.show()
@@ -388,7 +408,10 @@ class mainWindow(Gtk.Window):
         
         close = Gtk.Button.new_from_icon_name("gtk-close", Gtk.IconSize(1))
         #close.set_label(_("Close"))
-        close.connect("clicked", lambda w: Gtk.main_quit())
+        if desktop:
+            close.connect("clicked", self.toggle_window)
+        else:
+            close.connect("clicked", lambda w: Gtk.main_quit())
         buttonbox.add(close)
         close.show()
         
