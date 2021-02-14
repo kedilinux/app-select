@@ -191,26 +191,31 @@ class mainWindow(Gtk.Window):
         return pixbuf,icon
 
     def add_item(self, store, filename, iftype):
-        appexec = DesktopEntry(filename).getExec()
-        appname = iftype+DesktopEntry(filename).getName()
-        appdesc = DesktopEntry(filename).getComment()
         if filename in cache_dict:
-            appicon = cache_dict[filename]
+            pieces = cache_dict[filename].split("|")
+            appicon = pieces[0]
+            appexec = pieces[1]
+            appname = pieces[2]
+            appdesc = pieces[3]
+            appterm = pieces[4]
+            appcategories = pieces[5]
             #print (cache_dict[filename])
         else:
             appicon = DesktopEntry(filename).getIcon()
-            
-        appterm = DesktopEntry(filename).getTerminal()
-        appcategories = DesktopEntry(filename).getCategories()
-        appcategories = str(appcategories)
-        appcategories = appcategories.replace("'", "").replace("[", "").replace("]", "")
-        if not (appcategories):
-            appcategories = 'Accessories'
-        appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
-        
-        if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
-        if appicon == "": appicon = missing_icon
+            appexec = DesktopEntry(filename).getExec()
+            appname = iftype+DesktopEntry(filename).getName()
+            appdesc = DesktopEntry(filename).getComment()
+            appterm = DesktopEntry(filename).getTerminal()
+            appcategories = DesktopEntry(filename).getCategories()
+            appcategories = str(appcategories)
+            appcategories = appcategories.replace("'", "").replace("[", "").replace("]", "")
+            if not (appcategories):
+                appcategories = 'Accessories'
+            if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
+            if appicon == "": appicon = missing_icon
 
+        appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"        
+        
         iconinfo=self.get_icon(appicon)
         pixbuf=iconinfo[0]
         icon=iconinfo[1]
@@ -218,7 +223,7 @@ class mainWindow(Gtk.Window):
         pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
         store.append([pixbuf, appcomb, appname, appdesc, appexec, appcategories, filename, appterm, icon])
         text = open((cache_file), "a")
-        text.write ("%s|%s\n" % (filename,icon))
+        text.write ("%s|%s|%s|%s|%s|%s|%s\n" % (filename,icon,appexec,appname,appdesc,appterm,appcategories))
         text.close()
 
         store.set_sort_column_id(1,0)
@@ -471,7 +476,7 @@ for o, v in opts:
 cache_dict={}
 if cache_switch_state:
     for line in open(cache_file, "r"):
-        pieces = line.split('|')
+        pieces = line.split('|',1)
         cache_dict[pieces[0]] = pieces[1].strip("\n")
     
 win = mainWindow()
