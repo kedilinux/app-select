@@ -23,6 +23,8 @@ import getopt
 import sys
 import gettext
 gettext.install("app-select", "/usr/share/locale")
+ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale, fallback=True)
+p_ = ptranslate.gettext
 
 apps = Gio.app_info_get_all()
 
@@ -116,7 +118,7 @@ class mainWindow(Gtk.Window):
                 if line.strip() and "#" not in line:
                     item=line.split("|")
                     menu_item = Gtk.MenuItem.new()
-                    menu_item.set_label(_(item[0]))
+                    menu_item.set_label(p_(item[0]))
                     menu_item.connect("activate", self.run, "", "", "custom", item[1])
                     options_menu.append(menu_item)
                     menu_item.show()
