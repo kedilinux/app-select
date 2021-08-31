@@ -23,7 +23,7 @@ import getopt
 import sys
 import gettext
 gettext.install("app-select", "/usr/share/locale")
-ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale, fallback=True)
+ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale", fallback=True)
 p_ = ptranslate.gettext
 
 apps = Gio.app_info_get_all()
