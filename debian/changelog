@@ -1,3 +1,15 @@
+app-select-antix (1.0.5) unstable; urgency=medium
+
+  * various improvements - thanks dave
+
+ -- anticapitalista <antix@operamail.com>  Wed, 01 Sep 2021 12:58:11 +0300
+
+app-select-antix (1.0.4) unstable; urgency=medium
+
+  * added pt, pt_BR to .desktop file
+
+ -- anticapitalista <antix@operamail.com>  Thu, 20 May 2021 13:46:29 +0300
+
 app-select-antix (1.0.3) unstable; urgency=medium
 
   * Fix bug that caused the enter key to no longer start the selected option
