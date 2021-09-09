@@ -2,3 +2,4 @@ app-select 			usr/local/bin
 app-select.conf 		usr/share/app-select
 app-select.desktop 	usr/share/applications/antix
 plugins/*  			usr/lib/app-select/plugins
+locale/* 				usr/share/locale
