@@ -1,0 +1,116 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR ORGANIZATION
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Not Telling <j.xecure@gmail.com>, 2021
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2021-04-25 18:06+0200\n"
+"PO-Revision-Date: 2021-06-15 15:30+0000\n"
+"Last-Translator: Not Telling <j.xecure@gmail.com>, 2021\n"
+"Language-Team: Spanish (https://www.transifex.com/antix-linux-community-contributions/teams/120110/es/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: pygettext.py 1.5\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: /usr/local/bin/app-select:47
+msgid "Successfully updated"
+msgstr "Se actualizó correctamente"
+
+#: /usr/local/bin/app-select:56
+msgid "Failed to updated"
+msgstr "No pudo actualizar"
+
+#. Placeholder for before you start writing and search for programs. It could
+#. also be translated as "Type to search..." or "Search for..."
+#: /usr/local/bin/app-select:64
+msgid "Type to filter..."
+msgstr "Teclee su búsqueda ..."
+
+#. This button will launch the selected program.
+#: /usr/local/bin/app-select:110
+msgid "Run Program"
+msgstr "Lanzar Applicación"
+
+#: /usr/local/bin/app-select:244
+msgid "Categories"
+msgstr "Categorías"
+
+#: /usr/local/bin/app-select:244
+msgid "Description"
+msgstr "Descripción"
+
+#. Execution command. Could be left as is or translated to a short word.
+#: /usr/local/bin/app-select:244
+msgid "Exec"
+msgstr "Exec"
+
+#: /usr/local/bin/app-select:244
+msgid "Info"
+msgstr "Info"
+
+#: /usr/local/bin/app-select:244
+msgid "Name"
+msgstr "Nombre"
+
+#. Space before and after the words left intentionally.
+#: /usr/local/bin/app-select:268
+msgid " App Select "
+msgstr " App Select "
+
+#. Entry found before the search box. You can choose t translate only one word
+#. if it makes more sense for you; for example "Search:"
+#: /usr/local/bin/app-select:276
+msgid "Search / Filter: "
+msgstr "Filtrar búsqueda:"
+
+#. First Filtering option, referring to search comparing ALL available options
+#. (Name, Description, Exec and Category).
+#: /usr/local/bin/app-select:290
+msgid "All"
+msgstr "Todo"
+
+#. Filter results to Categories that match the search term.
+#: /usr/local/bin/app-select:290
+msgid "Categories Only"
+msgstr "Por Categoría"
+
+#. Filter results to Descriptions that match the search term.
+#: /usr/local/bin/app-select:290
+msgid "Description Only"
+msgstr "Por Descripción"
+
+#. Filter results to contents in the Execution command.
+#: /usr/local/bin/app-select:290
+msgid "Exec Only"
+msgstr "Por Comando"
+
+#. Filter results to match the search term with program Names.
+#: /usr/local/bin/app-select:290
+msgid "Name Only"
+msgstr "Por Nombre"
+
+#. Remember to leave the '\n' strings. Red box that is informing the user that
+#. "The following are the results of your search". You could also translate it
+#. "Matching results" or whatever is best in your language.
+#: /usr/local/bin/app-select:311
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Resultados de la búsqueda\n"
+
+#. Empty spaces left intentionally (to separate the words from the window
+#. border and the slider). Lets you switch between 'compressed mode' (the
+#. default) and Columns mode (the information for the application is separated
+#. in columns).
+#: /usr/local/bin/app-select:327
+msgid "  Display Columns  "
+msgstr "  Modo Columnas  "

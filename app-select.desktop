@@ -1,7 +1,11 @@
 [Desktop Entry]
 Encoding=UTF-8
 Name=App Select
+Name[pt]=Buscar Aplicação
+Name[pt_BR]=Pesquisar Aplicativos
 Comment=Quick applications search
+Comment[pt]=Busca rápida de aplicações
+Comment[pt_BR]=Pesquisa rápida de aplicativos/aplicações
 Exec=/usr/local/bin/app-select
 Icon=gnome-searchtool
 Terminal=false
