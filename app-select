@@ -187,7 +187,7 @@ class mainWindow(Gtk.Window):
 
         return pixbuf,icon
 
-    def add_item(self, store, filename, iftype):
+    def add_item(self, print_info, store, filename, iftype):
         appexec = DesktopEntry(filename).getExec()
         appname = iftype+DesktopEntry(filename).getName()
         appicon = DesktopEntry(filename).getIcon()
@@ -203,13 +203,18 @@ class mainWindow(Gtk.Window):
         if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
         if appicon == "": appicon = missing_icon
         
-        iconinfo=self.get_icon(appicon)
-        pixbuf=iconinfo[0]
-        icon=iconinfo[1]
-            
-        pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
-        store.append([pixbuf, appcomb, appname, appdesc, appexec, appcategories, filename, appterm, icon])
-        store.set_sort_column_id(1,0)
+        
+        if print_info:
+            iconinfo=self.get_icon(None,appicon)
+            print(str(filename)+'|'+str(appname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(iconinfo[1])+'|'+str(appdesc))
+        else:
+            iconinfo=self.get_icon(appicon)
+            pixbuf=iconinfo[0]
+            icon=iconinfo[1]
+            appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
+            pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
+            store.append([pixbuf, appcomb, appname, appdesc, appexec, appcategories, filename, appterm, icon])
+            store.set_sort_column_id(1,0)
     
     def make_store(self):
         self.store = None
@@ -221,16 +226,16 @@ class mainWindow(Gtk.Window):
         #for item in os.walk(xdg_config_home+"/autostart/"):
         #    if item[2]:
         #        filename = item[0]+"/"+"".join(item[2])
-        #        self.add_item(store, filename, 'Autostart: ')
+        #        self.add_item(store, False, filename, 'Autostart: ')
         
         #for item in os.walk(xdg_data_home+"/applications/"):
         #    if item[2]:
         #        filename = item[0]+"/"+"".join(item[2])
-        #        self.add_item(store, filename, 'Personal: ')
+        #        self.add_item(store, False, filename, 'Personal: ')
         
         for name in apps:
             filename = name.get_filename()
-            self.add_item(self.store, filename, '')
+            self.add_item(False, self.store, filename, '')
         
         store_filter = self.store.filter_new()
         store_filter.set_visible_func(self.visible_cb)
@@ -421,24 +426,28 @@ class mainWindow(Gtk.Window):
 def print_usage(exit_code = 1):
   print ("""Usage: %s [options]
 Options:        
-  --help (--h | --H | --?)                       print this help and exit
-  --select (--s | --S)                           makes changes for program selection vs execution
+  --help (-h | -H)                       print this help and exit
+  --select (-s | -S)                           makes changes for program selection vs execution
                                                  Output as:
                                                  Desktop File | App Name | App Command | Is Terminal App | App Icon
-  --desktop (--d | --D)                           Run app-select as a desktop launcher
+  --desktop (-d | -D)                          Run app-select as a desktop launcher
+  --info (-i | -I)                             Get the info on a specific .desktop file
 """ % sys.argv[0])
   sys.exit(exit_code)
 
-try: opts, args = getopt.getopt(sys.argv[1:], "", 
-  ("help", "select", "desktop"))
+try: opts, args = getopt.getopt(sys.argv[1:], "hsdi:HSDI:", 
+  ["help", "select", "desktop", "info="])
 except getopt.GetoptError: print_usage()
 
 pselect = False
 desktop = False
 for o, v in opts:
-    if o == "--select": pselect = True 
-    elif o in ("--h", "--H", "--?", "--help"): print_usage(0)
-    elif o in ("--d", "--D", "--desktop"): desktop = True
+    if o in ("-s", "-S", "--select"): pselect = True 
+    elif o in ("-h", "-H", "--help"): print_usage(0)
+    elif o in ("-d", "-D", "--desktop"): desktop = True
+    elif o in ("-i", "-I", "--info"): 
+        mainWindow.add_item(mainWindow, True, None, v, '')
+        sys.exit(1)
 
 
 win = mainWindow()
