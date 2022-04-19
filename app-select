@@ -131,14 +131,14 @@ class mainWindow(Gtk.Window):
         for i, path in enumerate(pathlist) :
             tree_iter = model.get_iter(path)
             appname = model.get_value(tree_iter,2)
-            appgname = model.get_value(tree_iter,3)
-            appexec = model.get_value(tree_iter,4)
+            appgname = model.get_value(tree_iter,4)
+            appexec = model.get_value(tree_iter,5)
             appexec = re.sub(r'%.*', '', appexec)
-            appcategories = model.get_value(tree_iter,5)
-            filepath = model.get_value(tree_iter,6)
+            appcategories = model.get_value(tree_iter,6)
+            filepath = model.get_value(tree_iter,7)
             filename = os.path.basename(filepath)
-            appterm = model.get_value(tree_iter,7)
-            appicon = model.get_value(tree_iter,8)
+            appterm = model.get_value(tree_iter,8)
+            appicon = model.get_value(tree_iter,9)
             
             if selection == "custom":
                 exec_line = command
