@@ -196,6 +196,12 @@ class mainWindow(Gtk.Window):
         appicon = DesktopEntry(filename).getIcon()
         appdesc = DesktopEntry(filename).getComment()
         appterm = DesktopEntry(filename).getTerminal()
+        if re.search(r'.local/share', filename):
+            local_file=": Custom User File"
+            bgcolour="lightblue"
+        else:
+            local_file=""
+            bgcolour="white"
         appcategories = DesktopEntry(filename).getCategories()
         appcategories = str(appcategories)
         appcategories = appcategories.replace("'", "").replace("[", "").replace("]", "")
@@ -203,7 +209,7 @@ class mainWindow(Gtk.Window):
             appcategories = 'Accessories'
         if (appgname):
             appgname = " (" + appgname + ")"
-        appcomb = appname + appgname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
+        appcomb = appname + local_file + appgname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
         
         if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
         if appicon == "": appicon = missing_icon
@@ -216,14 +222,15 @@ class mainWindow(Gtk.Window):
             iconinfo=self.get_icon(appicon)
             pixbuf=iconinfo[0]
             icon=iconinfo[1]
-            appcomb = appname + appgname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
+            appcomb = appname + local_file + appgname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
             pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
-            store.append([pixbuf, appcomb, appname, appgname, appdesc, appexec, appcategories, filename, appterm, icon])
+            
+            store.append([pixbuf, appcomb, appname, appgname, appdesc, appexec, appcategories, filename, appterm, icon, bgcolour])
             store.set_sort_column_id(1,0)
     
     def make_store(self):
         self.store = None
-        self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,str,str,bool,str)
+        self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,str,str,bool,str,str)
         
         #Disabled for now:
         #Can test / preview by uncommenting the below lines / for statements
@@ -255,7 +262,7 @@ class mainWindow(Gtk.Window):
         self.treeview.append_column(column)
         for i, column_title in enumerate([_("Info"), _("Name"),_("Generic Name"), _("Description"), _("Exec"),_("Categories")]):
             renderer = Gtk.CellRendererText()
-            column = Gtk.TreeViewColumn(column_title, renderer, text=i+1)
+            column = Gtk.TreeViewColumn(column_title, renderer, text=i+1, background=10)
             column.set_resizable(True)
             if self.switch.get_active() == False and i == 0 : 
                 column.set_visible(True)
