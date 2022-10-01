@@ -131,18 +131,20 @@ class mainWindow(Gtk.Window):
         for i, path in enumerate(pathlist) :
             tree_iter = model.get_iter(path)
             appname = model.get_value(tree_iter,2)
-            appexec = model.get_value(tree_iter,4)
+            appgname = model.get_value(tree_iter,4)
+            appexec = model.get_value(tree_iter,5)
             appexec = re.sub(r'%.*', '', appexec)
-            appcategories = model.get_value(tree_iter,5)
-            filepath = model.get_value(tree_iter,6)
+            appcategories = model.get_value(tree_iter,6)
+            filepath = model.get_value(tree_iter,7)
             filename = os.path.basename(filepath)
-            appterm = model.get_value(tree_iter,7)
-            appicon = model.get_value(tree_iter,8)
+            appterm = model.get_value(tree_iter,8)
+            appicon = model.get_value(tree_iter,9)
             
             if selection == "custom":
                 exec_line = command
                 exec_line = "/usr/lib/app-select/plugins/"+exec_line
                 exec_line = exec_line.replace("%n", str(appname))
+                exec_line = exec_line.replace("%g", str(appgname))
                 exec_line = exec_line.replace("%e", str(appexec))
                 exec_line = exec_line.replace("%c", str(appcategories))
                 exec_line = exec_line.replace("%f", str(filename))
@@ -151,11 +153,11 @@ class mainWindow(Gtk.Window):
                 exec_line = exec_line.replace("%i", str(appicon))
                 exec_line = exec_line.replace("\n", "")
                 if os.system(exec_line) != 0:
-                    Error(appname + _(": could not run custom command\n "+exec_line+"\nBased off function\n "+command+"\nRun app-select from terminal for more information\n"))
+                    Error(appname + " (" + appgname + ")" + _(": could not run custom command\n "+exec_line+"\nBased off function\n "+command+"\nRun app-select from terminal for more information\n"))
                 break
             
             if pselect:
-                print(str(filepath)+'|'+str(appname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(appicon))
+                print(str(filepath)+'|'+str(appname)+'|'+str(appgname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(appicon))
                 Gtk.main_quit()
             else:
                 if appterm:
@@ -190,6 +192,7 @@ class mainWindow(Gtk.Window):
     def add_item(self, print_info, store, filename, iftype):
         appexec = DesktopEntry(filename).getExec()
         appname = iftype+DesktopEntry(filename).getName()
+        appgname = DesktopEntry(filename).getGenericName()
         appicon = DesktopEntry(filename).getIcon()
         appdesc = DesktopEntry(filename).getComment()
         appterm = DesktopEntry(filename).getTerminal()
@@ -198,7 +201,9 @@ class mainWindow(Gtk.Window):
         appcategories = appcategories.replace("'", "").replace("[", "").replace("]", "")
         if not (appcategories):
             appcategories = 'Accessories'
-        appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
+        if (appgname):
+            appgname = " (" + appgname + ")"
+        appcomb = appname + appgname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
         
         if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
         if appicon == "": appicon = missing_icon
@@ -206,19 +211,19 @@ class mainWindow(Gtk.Window):
         
         if print_info:
             iconinfo=self.get_icon(None,appicon)
-            print(str(filename)+'|'+str(appname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(iconinfo[1])+'|'+str(appdesc))
+            print(str(filename)+'|'+str(appname)+'|'+str(appgname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(iconinfo[1])+'|'+str(appdesc))
         else:
             iconinfo=self.get_icon(appicon)
             pixbuf=iconinfo[0]
             icon=iconinfo[1]
-            appcomb = appname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
+            appcomb = appname + appgname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
             pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
-            store.append([pixbuf, appcomb, appname, appdesc, appexec, appcategories, filename, appterm, icon])
+            store.append([pixbuf, appcomb, appname, appgname, appdesc, appexec, appcategories, filename, appterm, icon])
             store.set_sort_column_id(1,0)
     
     def make_store(self):
         self.store = None
-        self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,str,bool,str)
+        self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,str,str,bool,str)
         
         #Disabled for now:
         #Can test / preview by uncommenting the below lines / for statements
@@ -248,7 +253,7 @@ class mainWindow(Gtk.Window):
         renderer = Gtk.CellRendererPixbuf()
         column = Gtk.TreeViewColumn("", renderer, pixbuf=0)
         self.treeview.append_column(column)
-        for i, column_title in enumerate([_("Info"), _("Name"), _("Description"), _("Exec"),_("Categories")]):
+        for i, column_title in enumerate([_("Info"), _("Name"),_("Generic Name"), _("Description"), _("Exec"),_("Categories")]):
             renderer = Gtk.CellRendererText()
             column = Gtk.TreeViewColumn(column_title, renderer, text=i+1)
             column.set_resizable(True)

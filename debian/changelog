@@ -1,3 +1,29 @@
+app-select-antix (1.0.10) unstable; urgency=medium
+
+  * updated desktop file
+
+ -- anticapitalista <antix@operamail.com>  Sun, 14 Aug 2022 11:52:01 +0300
+
+app-select-antix (1.0.9) unstable; urgency=medium
+
+  * fix indexing so that the right click menu plugins will function again
+  * added generic menu name option
+  * above - thanks dave
+
+ -- anticapitalista <antix@operamail.com>  Fri, 22 Apr 2022 18:26:43 +0300
+
+app-select-antix (1.0.8) unstable; urgency=medium
+
+  * add a -i | -I | --info option - thanks dave
+
+ -- anticapitalista <antix@operamail.com>  Mon, 22 Nov 2021 14:28:18 +0200
+
+app-select-antix (1.0.7) unstable; urgency=medium
+
+  * localised it
+
+ -- anticapitalista <antix@operamail.com>  Mon, 25 Oct 2021 18:49:32 +0300
+
 app-select-antix (1.0.6) unstable; urgency=medium
 
   * localisation - de, es, fr, fr_BE, pt, pt_BR, ru
