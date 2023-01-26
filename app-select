@@ -68,13 +68,15 @@ class mainWindow(Gtk.Window):
         
     def clearsearch(self,widget):
         self.buildsearch()
+        self.categorycombo.set_active(0)
+        self.categorycombo.hide()
         self.refresh_filter(self)
         tree_selection = self.treeview.get_selection()
         tree_selection.unselect_all()
     
     def refresh_filter(self,widget):
         self.filtered_store.refilter()
-        search_query = self.searchentry.get_text()
+        search_query = self.searchentry.get_text().lower()
         self.treeview.set_cursor(0)
         if search_query != "":
             self.filter_message_box.show()
@@ -84,8 +86,14 @@ class mainWindow(Gtk.Window):
     def visible_cb(self, model, iter, data=None):
         search_query = self.searchentry.get_text().lower()
         active_category = self.searchcombo.get_active()
+        
+        if active_category == 5:
+            self.categorycombo.show()
+            self.searchentry.set_text(self.categorycombo.get_active_text())
+        else:
+            self.categorycombo.hide()
 
-        if search_query == "": return True
+        if search_query == "" or None: return True
 
         if active_category == 0:
             for col in range(1,self.treeview.get_n_columns()-1):
@@ -223,6 +231,12 @@ class mainWindow(Gtk.Window):
             appcomb = appname + local_file + appgname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
             pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
             
+            categorysplit = appcategories.split(",")
+            for item in categorysplit:
+                item = item.strip(" :")
+                if item not in self.category_list:
+                     self.category_list.append(item)
+                
             store.append([pixbuf, appcomb, appname, appgname, appdesc, appexec, appcategories, filename, appterm, icon, bgcolour])
             store.set_sort_column_id(1,0)
     
@@ -353,6 +367,13 @@ class mainWindow(Gtk.Window):
         self.searchcombo.connect("changed", self.refresh_filter)
         self.searchcombo.show()
         
+        self.category_list=[("")]
+        self.categorycombo = Gtk.ComboBoxText()
+        self.categorycombo.set_entry_text_column(0)
+        searchhbox.pack_start(self.categorycombo, 1,1,1)
+        self.categorycombo.connect("changed", self.refresh_filter)
+        self.categorycombo.hide()
+        
         clearmessage = Gtk.Button.new_from_icon_name("gtk-clear", Gtk.IconSize(1))
         #clearmessage.set_label(_("Clear"))
         clearmessage.connect("clicked", self.clearsearch)
@@ -399,6 +420,10 @@ class mainWindow(Gtk.Window):
         self.fill_treeview()
         self.sw.add(self.treeview)
         self.treeview.show()
+        
+        for item in self.category_list:
+            self.categorycombo.append_text(item)
+        self.categorycombo.set_active(0)
 
         buttonbox = Gtk.HButtonBox()
         grid.attach(buttonbox, 3, 4, 1, 1)
