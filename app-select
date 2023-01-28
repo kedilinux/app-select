@@ -92,9 +92,10 @@ class mainWindow(Gtk.Window):
             self.searchentry.hide()
             self.categorycombo.show()
             self.searchentry.set_text(self.categorycombo.get_active_text())
-        else:
+        elif self.categorycombo.get_visible():
             self.categorycombo.hide()
-            self.buildsearch()
+            self.searchentry.set_text("")
+            self.searchentry.show()
 
         if search_query == "" or None: return True
 
