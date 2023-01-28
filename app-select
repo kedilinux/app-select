@@ -65,11 +65,12 @@ class mainWindow(Gtk.Window):
         self.searchentry.set_text("")
         self.searchentry.set_placeholder_text(_("Type to filter..."))
         self.searchentry.grab_focus()
+        self.searchentry.show()
         
     def clearsearch(self,widget):
-        self.buildsearch()
         self.categorycombo.set_active(0)
         self.categorycombo.hide()
+        self.buildsearch()
         self.refresh_filter(self)
         tree_selection = self.treeview.get_selection()
         tree_selection.unselect_all()
@@ -88,10 +89,12 @@ class mainWindow(Gtk.Window):
         active_category = self.searchcombo.get_active()
         
         if active_category == 5:
+            self.searchentry.hide()
             self.categorycombo.show()
             self.searchentry.set_text(self.categorycombo.get_active_text())
         else:
             self.categorycombo.hide()
+            self.buildsearch()
 
         if search_query == "" or None: return True
 
@@ -204,10 +207,10 @@ class mainWindow(Gtk.Window):
         appterm = DesktopEntry(filename).getTerminal()
         if re.search(r'.local/share', filename):
             local_file=": Custom User File"
-            bgcolour="lightblue"
+            bgcolour=Gdk.RGBA.to_string(self.style.lookup_color("theme_unfocused_bg_color")[1])
         else:
             local_file=""
-            bgcolour="white"
+            bgcolour=Gdk.RGBA.to_string(self.style.lookup_color("theme_base_color")[1])
         appcategories = DesktopEntry(filename).getCategories()
         appcategories = str(appcategories)
         appcategories = appcategories.replace("'", "").replace("[", "").replace("]", "")
@@ -269,12 +272,10 @@ class mainWindow(Gtk.Window):
     def fill_treeview(self):
         self.filtered_store = self.make_store()
         self.treeview.set_model(self.filtered_store)
-        renderer = Gtk.CellRendererPixbuf()
-        column = Gtk.TreeViewColumn("", renderer, pixbuf=0)
+        column = Gtk.TreeViewColumn("", Gtk.CellRendererPixbuf(), pixbuf=0)
         self.treeview.append_column(column)
         for i, column_title in enumerate([_("Info"), _("Name"),_("Generic Name"), _("Description"), _("Exec"),_("Categories")]):
-            renderer = Gtk.CellRendererText()
-            column = Gtk.TreeViewColumn(column_title, renderer, text=i+1, background=10)
+            column = Gtk.TreeViewColumn(column_title, Gtk.CellRendererText(), text=i+1, background=10)
             column.set_resizable(True)
             if self.switch.get_active() == False and i == 0 : 
                 column.set_visible(True)
@@ -335,6 +336,7 @@ class mainWindow(Gtk.Window):
             self.hide()
         else:
             self.show()
+        self.style = self.get_style_context()
         
         grid = Gtk.Grid()
         self.add(grid)
@@ -351,7 +353,14 @@ class mainWindow(Gtk.Window):
         self.searchentry.connect("changed", self.refresh_filter)
         self.searchentry.connect("activate", self.run_button)
         self.buildsearch()
-        self.searchentry.show()
+        
+        self.category_list=[]
+        self.categorycombo = Gtk.ComboBoxText.new_with_entry()
+        grid.attach(self.categorycombo, 2, 1, 1, 1)
+        self.categorycombo.set_hexpand(True)
+        self.categorycombo.set_entry_text_column(0)
+        self.categorycombo.connect("changed", self.refresh_filter)
+        self.categorycombo.hide()
         
         searchhbox = Gtk.HBox()
         grid.attach(searchhbox, 3, 1, 1, 1)
@@ -366,13 +375,6 @@ class mainWindow(Gtk.Window):
         self.searchcombo.set_active(0)
         self.searchcombo.connect("changed", self.refresh_filter)
         self.searchcombo.show()
-        
-        self.category_list=[("")]
-        self.categorycombo = Gtk.ComboBoxText()
-        self.categorycombo.set_entry_text_column(0)
-        searchhbox.pack_start(self.categorycombo, 1,1,1)
-        self.categorycombo.connect("changed", self.refresh_filter)
-        self.categorycombo.hide()
         
         clearmessage = Gtk.Button.new_from_icon_name("gtk-clear", Gtk.IconSize(1))
         #clearmessage.set_label(_("Clear"))
