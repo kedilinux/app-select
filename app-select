@@ -9,10 +9,6 @@
 #License: gplv3
 #Todo: add an option to autoselect and return information if passed a desktop file like app-select --select --item="/path/to/file.desktop"
 
-import time
-startTime = time.time()
-print("overall start:0")
-
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk, GObject, GLib, Gio, GdkPixbuf
@@ -28,7 +24,6 @@ gettext.install("app-select", "/usr/share/locale")
 ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale", fallback=True)
 p_ = ptranslate.gettext
 
-print("after imports:%s" % str(time.time() - startTime))
 apps = Gio.app_info_get_all()
 
 #SETTINGS:
@@ -259,10 +254,8 @@ class mainWindow(Gtk.Window):
         #        filename = item[0]+"/"+"".join(item[2])
         #        self.add_item(store, False, filename, 'Personal: ')
         
-        print("before index:%s" % str(time.time() - startTime))
         for name in apps:
             self.add_item(False, self.store, name, '')
-        print("after index:%s" % str(time.time() - startTime))
         store_filter = self.store.filter_new()
         store_filter.set_visible_func(self.visible_cb)
         
@@ -457,8 +450,6 @@ class mainWindow(Gtk.Window):
             close.connect("clicked", lambda w: Gtk.main_quit())
         buttonbox.add(close)
         close.show()
-        print("overall end:%s" % str(time.time() - startTime))
-        
 
 def print_usage(exit_code = 1):
   print ("""Usage: %s [options]
