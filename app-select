@@ -233,7 +233,7 @@ class mainWindow(Gtk.Window):
             appname = iftype+app.get_name()
             appgname = app.get_display_name()
             appexec = app.get_commandline()
-            appterm = DesktopEntry(appfilename).getTerminal()
+            appterm = str(DesktopEntry(appfilename).getTerminal())
             if appterm.lower() == "true": appterm = True 
             else: appterm = False
             appicon = app.get_icon()
@@ -531,21 +531,16 @@ for o, v in opts:
     
 print("after options parser:%s" % str(time.time() - startTime))
 
-if os.stat(cache_file).st_mtime < os.stat("/usr/share/applications").st_mtime: refresh_cache = True
-    
-if refresh_cache:
-    text = open((cache_file), "w")
-    text.close()
-        
 if not no_cache:
-    cache_dict={}
-    if not os.path.isfile(cache_file):
+    if not os.path.isfile(cache_file) or refresh_cache or os.stat(cache_file).st_mtime < os.stat("/usr/share/applications").st_mtime:
+        print("building or refreshing cache")
         text = open((cache_file), "w")
         text.close()
-    else:
-        for line in open(cache_file, "r"):
-            pieces = line.split('|',1)
-            cache_dict[pieces[0]] = pieces[1].strip("\n")
+
+    cache_dict={}
+    for line in open(cache_file, "r"):
+        pieces = line.split('|',1)
+        cache_dict[pieces[0]] = pieces[1].strip("\n")
     
 win = mainWindow()
 win.connect("delete-event", Gtk.main_quit)
