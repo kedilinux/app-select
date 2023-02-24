@@ -151,7 +151,8 @@ class mainWindow(Gtk.Window):
         for i, path in enumerate(pathlist) :
             tree_iter = model.get_iter(path)
             appname = model.get_value(tree_iter,2)
-            appgname = model.get_value(tree_iter,4)
+            appgname = model.get_value(tree_iter,3)
+            appdesc = model.get_value(tree_iter,4)
             appexec = model.get_value(tree_iter,5)
             appexec = re.sub(r'%.*', '', appexec)
             appcategories = model.get_value(tree_iter,6)
@@ -177,7 +178,7 @@ class mainWindow(Gtk.Window):
                 break
             
             if pselect:
-                print(str(filepath)+'|'+str(appname)+'|'+str(appgname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(appicon))
+                print(str(filepath)+'|'+str(appname)+'|'+str(appgname)+'|'+str(appdesc)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(appicon))
                 Gtk.main_quit()
             else:
                 if appterm:
@@ -220,6 +221,8 @@ class mainWindow(Gtk.Window):
             appgname = pieces[1]
             appexec = pieces[2]
             appterm = pieces[3]
+            if appterm.lower() == "true": appterm = True 
+            else: appterm = False
             appcategories = pieces[4]
             appicon = pieces[5]
             appdesc = pieces[6]
@@ -231,6 +234,8 @@ class mainWindow(Gtk.Window):
             appgname = app.get_display_name()
             appexec = app.get_commandline()
             appterm = DesktopEntry(appfilename).getTerminal()
+            if appterm.lower() == "true": appterm = True 
+            else: appterm = False
             appicon = app.get_icon()
             appdesc = app.get_description()
             if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
