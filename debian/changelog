@@ -1,3 +1,15 @@
+app-select-antix (1.0.12) unstable; urgency=medium
+
+  * Various updates and fixes - thanks dave
+
+ -- anticapitalista <antix@operamail.com>  Sun, 05 Feb 2023 14:29:48 +0200
+
+app-select-antix (1.0.11) unstable; urgency=medium
+
+  * add GenericName to desktop file
+
+ -- anticapitalista <antix@operamail.com>  Fri, 20 Jan 2023 17:05:27 +0200
+
 app-select-antix (1.0.10) unstable; urgency=medium
 
   * updated desktop file
