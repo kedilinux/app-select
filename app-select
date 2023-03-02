@@ -198,7 +198,7 @@ class mainWindow(Gtk.Window):
             except:
                 print("Cannot get filename for icon")
                 icon = missing_icon
-        elif os.path.isfile(appicon):
+        elif os.path.isfile(str(appicon)):
             icon = appicon
         else:
             icon = missing_icon
