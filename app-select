@@ -136,7 +136,7 @@ class mainWindow(Gtk.Window):
             
             for line in open(config, "r"):
                 if line.strip() and "#" not in line:
-                    item=line.split("|")
+                    item=line.split(":")
                     menu_item = Gtk.MenuItem.new()
                     menu_item.set_label(p_(item[0]))
                     menu_item.connect("activate", self.run, "", "", "custom", item[1])
