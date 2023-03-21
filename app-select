@@ -9,10 +9,6 @@
 #License: gplv3
 #Todo: add an option to autoselect and return information if passed a desktop file like app-select --select --item="/path/to/file.desktop"
 
-import time
-startTime = time.time()
-print("overall start:0")
-
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk, GObject, GLib, Gio, GdkPixbuf
@@ -27,9 +23,6 @@ import gettext
 gettext.install("app-select", "/usr/share/locale")
 ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale", fallback=True)
 p_ = ptranslate.gettext
-
-print("after imports:%s" % str(time.time() - startTime))
-
 
 apps = Gio.app_info_get_all()
 
@@ -296,10 +289,8 @@ class mainWindow(Gtk.Window):
         #        filename = item[0]+"/"+"".join(item[2])
         #        self.add_item(store, False, filename, 'Personal: ')
         
-        print("before indexing:%s" % str(time.time() - startTime))
         for app in apps:
             self.add_item(False, self.store, app, '')
-        print("after indexing:%s" % str(time.time() - startTime))
         
         store_filter = self.store.filter_new()
         store_filter.set_visible_func(self.visible_cb)
@@ -495,7 +486,6 @@ class mainWindow(Gtk.Window):
             close.connect("clicked", lambda w: Gtk.main_quit())
         buttonbox.add(close)
         close.show()
-        print("Overall:%s" % str(time.time() - startTime))
 
 def print_usage(exit_code = 1):
   print ("""Usage: %s [options]
@@ -529,8 +519,6 @@ for o, v in opts:
     elif o in ("--no-cache"): no_cache = True
     elif o in ("--refresh-cache"): refresh_cache = True
     
-print("after options parser:%s" % str(time.time() - startTime))
-
 if not no_cache:
     if not os.path.isfile(cache_file) or refresh_cache or os.stat(cache_file).st_mtime < os.stat("/usr/share/applications").st_mtime:
         print("building or refreshing cache")
