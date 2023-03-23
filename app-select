@@ -113,28 +113,7 @@ class mainWindow(Gtk.Window):
         return True if search_query in value else False
     
     def run_button(self, test):
-        self.run(self,"","","","")
-        
-    def on_click(self, widget, event):
-        if event.button == 3:
-            options_menu = Gtk.Menu()
-            options_menu.popup(None, None, None, None, event.button, event.time)
-            options_menu.show()
-            
-            menu_run = Gtk.MenuItem.new()
-            menu_run.set_label(_("Run Program"))
-            menu_run.connect("activate", self.run, "", "", "", "")
-            options_menu.append(menu_run)
-            menu_run.show()
-            
-            for line in open(config, "r"):
-                if line.strip() and "#" not in line:
-                    item=line.split("|", 1)
-                    menu_item = Gtk.MenuItem.new()
-                    menu_item.set_label(p_(item[0]))
-                    menu_item.connect("activate", self.run, "", "", "custom", item[1])
-                    options_menu.append(menu_item)
-                    menu_item.show()
+        self.run(self,"","","","")        
             
     def run(self, treeview, treecolumn, fill, selection, command):
         if desktop:
@@ -344,7 +323,11 @@ class mainWindow(Gtk.Window):
         menu.show_all()
 
         menu.popup(None, None, None, self.statusicon, button, time)
-
+        
+    def on_pop_menu(self, widget, event):
+        if event.button == 3 or isinstance(widget, Gtk.Menu):
+            self.action_menu.popup(None, None, None, None, event.button, event.time)
+    
     def __init__(self):
         Gtk.Window.__init__(self)
         self.set_size_request(640,480)
@@ -352,7 +335,7 @@ class mainWindow(Gtk.Window):
         self.set_title(_(" App Select "))
         if desktop:
             self.statusicon = Gtk.StatusIcon()
-            icon_info = self.get_icon("system-search")
+            icon_info = self.get_icon("system-search",False)
             self.statusicon.set_from_pixbuf(icon_info[0])
             self.statusicon.connect("activate", self.toggle_window)
             self.statusicon.connect("popup-menu", self.status_menu)
@@ -445,7 +428,7 @@ class mainWindow(Gtk.Window):
         
         self.treeview = Gtk.TreeView()
         self.treeview.connect("row-activated", self.run, "", "")
-        self.treeview.connect("button-release-event", self.on_click)
+        self.treeview.connect("button-release-event", self.on_pop_menu)
         self.treeview.set_enable_search(False)
         self.fill_treeview()
         self.sw.add(self.treeview)
@@ -454,12 +437,35 @@ class mainWindow(Gtk.Window):
         for item in self.category_list:
             self.categorycombo.append_text(item)
         self.categorycombo.set_active(0)
+        
+        self.action_menu = Gtk.Menu()
+        self.action_menu.show()
+            
+        menu_run = Gtk.MenuItem.new()
+        menu_run.set_label(_("Run Program"))
+        menu_run.connect("activate", self.run, "", "", "", "")
+        self.action_menu.append(menu_run)
+        menu_run.show()
+            
+        for line in open(config, "r"):
+            if line.strip() and "#" not in line:
+                item=line.split("|", 1)
+                menu_item = Gtk.MenuItem.new()
+                menu_item.set_label(p_(item[0]))
+                menu_item.connect("activate", self.run, "", "", "custom", item[1])
+                self.action_menu.append(menu_item)
+                menu_item.show()
 
         buttonbox = Gtk.HButtonBox()
         grid.attach(buttonbox, 3, 4, 1, 1)
         buttonbox.show()
         
-        select = Gtk.Button.new_from_icon_name("gtk-select", Gtk.IconSize(1))
+        action_button = Gtk.Button.new_from_icon_name("application-menu", Gtk.IconSize(1))
+        buttonbox.pack_start(action_button, 0,0,0)
+        action_button.connect_object('button-press-event', self.on_pop_menu, self.action_menu)
+        action_button.show()
+        
+        select = Gtk.Button.new_from_icon_name("gtk-apply", Gtk.IconSize(1))
         select.connect("clicked", self.run_button)
         buttonbox.pack_start(select,0,0,0) 
         select.set_can_default(True)
@@ -478,7 +484,7 @@ class mainWindow(Gtk.Window):
             run.show()
             select.hide()
         
-        close = Gtk.Button.new_from_icon_name("gtk-close", Gtk.IconSize(1))
+        close = Gtk.Button.new_from_icon_name("gtk-quit", Gtk.IconSize(1))
         #close.set_label(_("Close"))
         if desktop:
             close.connect("clicked", self.toggle_window)
