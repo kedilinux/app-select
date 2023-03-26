@@ -81,18 +81,18 @@ class mainWindow(Gtk.Window):
         tree_selection.unselect_all()
     
     def refresh_filter(self,widget):
-        self.filtered_store.refilter()
+        active_category = self.searchcombo.get_active()
+        self.filtered_store.refilter()        
         search_query = self.searchentry.get_text().lower()
+        
         self.treeview.set_cursor(0)
-        if search_query != "":
+        if search_query != "" or active_category in [6,7]:
             self.filter_message_box.show()
         else:
             self.filter_message_box.hide()
 
     def visible_cb(self, model, iter, data=None):
-        search_query = self.searchentry.get_text().lower()
         active_category = self.searchcombo.get_active()
-        
         if active_category == 5:
             self.searchentry.hide()
             self.categorycombo.show()
@@ -101,16 +101,24 @@ class mainWindow(Gtk.Window):
             self.categorycombo.hide()
             self.searchentry.set_text("")
             self.searchentry.show()
-
+        else:
+            self.categorycombo.hide()
+            self.searchentry.show()
+            
+        if active_category == 6:
+            self.searchentry.set_text("/")
+            active_category = 11
+        elif active_category == 7:
+            self.searchentry.set_text(".local/share")
+        else: active_category = active_category +1
+        
+        search_query = self.searchentry.get_text().lower()
         if search_query == "" or None: return True
 
         if active_category == 0:
             for col in range(1,self.treeview.get_n_columns()-1):
                 value = model.get_value(iter, col).lower()
                 return True if search_query in value else False
-        elif active_category == 6:
-            active_category = 11
-        else: active_category = active_category +1
         
         value = model.get_value(iter, active_category).lower()
         return True if search_query in value else False
@@ -348,7 +356,6 @@ class mainWindow(Gtk.Window):
             mime_editor.mainWindow(mime_list,filepath,appname)
         else:
             Error(_("No mime type associations available for %s" % appname))
-        
     
     def __init__(self):
         Gtk.Window.__init__(self)
@@ -399,7 +406,7 @@ class mainWindow(Gtk.Window):
         grid.attach(searchhbox, 3, 1, 1, 1)
         searchhbox.show()
         
-        categories = [_("All"),  _("Name Only"), _("Generic Name Only"), _("Description Only"), _("Exec Only"),_("Categories Only"),_("Mime Type")]
+        categories = [_("All"),  _("Name Only"), _("Generic Name Only"), _("Description Only"), _("Exec Only"),_("Categories Only"),_("Mime Type"),_("Local User File")]
         self.searchcombo = Gtk.ComboBoxText()
         self.searchcombo.set_entry_text_column(0)
         searchhbox.pack_start(self.searchcombo, 1,1,1)
