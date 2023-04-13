@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-02-07 16:17+0200\n"
+"POT-Creation-Date: 2023-03-06 16:23+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,14 +17,94 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: app-select.py:193
+#: app-select:59
+msgid "Successfully updated"
+msgstr ""
+
+#: app-select:68
+msgid "Failed to update"
+msgstr ""
+
+#: app-select:76
+msgid "Type to filter..."
+msgstr ""
+
+#: app-select:132
+msgid "Run Program"
+msgstr ""
+
+#: app-select:177
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ""
+
+#: app-select:314
+msgid "Info"
+msgstr ""
+
+#: app-select:314
+msgid "Name"
+msgstr ""
+
+#: app-select:314
+msgid "Generic Name"
+msgstr ""
+
+#: app-select:314
+msgid "Description"
+msgstr ""
+
+#: app-select:314
+msgid "Exec"
+msgstr ""
+
+#: app-select:314
+msgid "Categories"
+msgstr ""
+
+#: app-select:344
+msgid "Reload List"
+msgstr ""
+
+#: app-select:361
 msgid " App Select "
 msgstr ""
 
-#: app-select.py:200
+#: app-select:383
 msgid "Search / Filter: "
 msgstr ""
 
-#: app-select.py:233
-msgid "Displaying filtered results"
+#: app-select:406
+msgid "All"
+msgstr ""
+
+#: app-select:406
+msgid "Name Only"
+msgstr ""
+
+#: app-select:406
+msgid "Generic Name Only"
+msgstr ""
+
+#: app-select:406
+msgid "Description Only"
+msgstr ""
+
+#: app-select:406
+msgid "Exec Only"
+msgstr ""
+
+#: app-select:406
+msgid "Categories Only"
+msgstr ""
+
+#: app-select:428
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+
+#: app-select:444
+msgid "  Display Columns  "
 msgstr ""

@@ -1,3 +1,16 @@
+app-select-antix (1.0.14) unstable; urgency=medium
+
+  * update translations
+  * update desktop file
+
+ -- anticapitalista <antix@operamail.com>  Fri, 07 Apr 2023 13:28:25 +0300
+
+app-select-antix (1.0.13) unstable; urgency=medium
+
+  * update bug fixes to speed up the app
+
+ -- anticapitalista <antix@operamail.com>  Thu, 02 Mar 2023 18:55:18 +0200
+
 app-select-antix (1.0.12) unstable; urgency=medium
 
   * Various updates and fixes - thanks dave

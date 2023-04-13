@@ -1,0 +1,119 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# anticapitalista <anticapitalista@riseup.net>, 2023
+# Roberto Saravia <saravia.jroberto@gmail.com>, 2023
+# Manuel <senpai99@hotmail.com>, 2023
+# Amigo, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-03-06 16:23+0200\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: Amigo, 2023\n"
+"Language-Team: Spanish (https://www.transifex.com/anticapitalista/teams/10162/es/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: app-select:59
+msgid "Successfully updated"
+msgstr "Se actualizó exitosamente"
+
+#: app-select:68
+msgid "Failed to update"
+msgstr "Fallo al actualizar"
+
+#: app-select:76
+msgid "Type to filter..."
+msgstr "Escriba para filtrar..."
+
+#: app-select:132
+msgid "Run Program"
+msgstr "Ejecutar el programa"
+
+#: app-select:177
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ": no se pudo ejecutar el comando personalizado"
+
+#: app-select:314
+msgid "Info"
+msgstr "Info"
+
+#: app-select:314
+msgid "Name"
+msgstr "Nombre"
+
+#: app-select:314
+msgid "Generic Name"
+msgstr "Nombre genérico"
+
+#: app-select:314
+msgid "Description"
+msgstr "Descripción"
+
+#: app-select:314
+msgid "Exec"
+msgstr "Exec"
+
+#: app-select:314
+msgid "Categories"
+msgstr "Categorías"
+
+#: app-select:344
+msgid "Reload List"
+msgstr "Recargar lista"
+
+#: app-select:361
+msgid " App Select "
+msgstr "Seleccionar aplicación"
+
+#: app-select:383
+msgid "Search / Filter: "
+msgstr "Buscar / Filtrar:"
+
+#: app-select:406
+msgid "All"
+msgstr "Todos"
+
+#: app-select:406
+msgid "Name Only"
+msgstr "Solo nombre"
+
+#: app-select:406
+msgid "Generic Name Only"
+msgstr "Solo nombre genérico"
+
+#: app-select:406
+msgid "Description Only"
+msgstr "Solo descripción"
+
+#: app-select:406
+msgid "Exec Only"
+msgstr "Solo exec"
+
+#: app-select:406
+msgid "Categories Only"
+msgstr "Solo categorías"
+
+#: app-select:428
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Mostrar resultados filtrados\n"
+
+#: app-select:444
+msgid "  Display Columns  "
+msgstr "Mostrar columnas"

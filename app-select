@@ -9,39 +9,49 @@
 #License: gplv3
 #Todo: add an option to autoselect and return information if passed a desktop file like app-select --select --item="/path/to/file.desktop"
 
+import time
+startTime = time.time()
+print("overall start:0")
+
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk, GObject, GLib, Gio, GdkPixbuf
-from xdg.DesktopEntry import DesktopEntry
-from xdg.BaseDirectory import xdg_config_home
-from xdg.BaseDirectory import xdg_data_home
-import xdg.IconTheme
+#from xdg.BaseDirectory import xdg_config_home
+#from xdg.BaseDirectory import xdg_data_home
 import os
 import re
-#import subprocess
 import getopt
+import argparse
 import sys
 import gettext
 gettext.install("app-select", "/usr/share/locale")
 ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale", fallback=True)
 p_ = ptranslate.gettext
 
+print("after imports:%s" % str(time.time() - startTime))
+
+
 apps = Gio.app_info_get_all()
 
 #SETTINGS:
 #Change below to your favourite terminal if not using antix desktop-defaults
 term_app = 'desktop-defaults-run -t '
-#Change below to use a different icon size
-icon_size = 48
-#Change below to set icon for when an icon is missing / cannot be found for the entry
-missing_icon = "application-x-executable"
 #Set the default state of the show all columns switch
 switchstate=False
 #Set location of the configuration file
 config = os.environ['HOME']+"/.config/app-select.conf"
+#Get base icon theme 
+icon_theme = Gtk.IconTheme.get_default()
+#Change below to use a different icon size
+icon_size = 48
+#Change below to set icon for when an icon is missing / cannot be found for the entry
+missing_icon = icon_theme.lookup_icon("application-x-executable", icon_size, 0).get_filename()
 
 if not os.path.isfile(config):
     os.system("cp %s %s" % ("/usr/share/app-select/app-select.conf", config))
+
+#Location of cache file 
+cache_file = os.environ['HOME']+"/.cache/app-select"
 
 class Success:
     def __init__(self, success):
@@ -55,7 +65,7 @@ class Success:
 class Error:
     def __init__(self, error):
         dlg = Gtk.MessageDialog(parent=None, flags=0, message_type=Gtk.MessageType.ERROR, buttons=Gtk.ButtonsType.OK, text="Error")
-        dlg.set_title(_("Failed to updated"))
+        dlg.set_title(_("Failed to update"))
         dlg.format_secondary_text(error)
         dlg.run()
         dlg.destroy()
@@ -141,7 +151,8 @@ class mainWindow(Gtk.Window):
         for i, path in enumerate(pathlist) :
             tree_iter = model.get_iter(path)
             appname = model.get_value(tree_iter,2)
-            appgname = model.get_value(tree_iter,4)
+            appgname = model.get_value(tree_iter,3)
+            appdesc = model.get_value(tree_iter,4)
             appexec = model.get_value(tree_iter,5)
             appexec = re.sub(r'%.*', '', appexec)
             appcategories = model.get_value(tree_iter,6)
@@ -167,83 +178,107 @@ class mainWindow(Gtk.Window):
                 break
             
             if pselect:
-                print(str(filepath)+'|'+str(appname)+'|'+str(appgname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(appicon))
+                print(str(filepath)+'|'+str(appname)+'|'+str(appgname)+'|'+str(appdesc)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(appicon))
                 Gtk.main_quit()
             else:
                 if appterm:
                     os.system(term_app+" "+appexec+" > /dev/null 2>&1 &")
                 else:
                     os.system(appexec+" > /dev/null 2>&1 &")
+                ########################################################
+                #for mtype in Gio.AppInfo.get_supported_types(Gio.DesktopAppInfo.new_from_filename(appfilename)):
+                #    print(mtype)
+                ########################################################
     
-    def get_icon(self,appicon):
-        icon_theme = Gtk.IconTheme.get_default()
-        if os.path.isfile(appicon):
+    def get_icon(self,appicon,print_info):
+        if type(appicon) == Gio.FileIcon or type(appicon) == Gio.ThemedIcon:
+            try:
+                icon = icon_theme.lookup_by_gicon(appicon, icon_size, 0)
+                icon = icon.get_filename()
+            except:
+                print("Cannot get filename for icon")
+                icon = missing_icon
+        elif os.path.isfile(str(appicon)):
             icon = appicon
         else:
-            if icon_theme.lookup_icon(appicon, icon_size, 0):
-                icon_info = icon_theme.lookup_icon(appicon, icon_size, 0)
-                icon = icon_info.get_filename()
-            else:
-                if os.path.exists("/usr/share/pixmaps/%s" % appicon):
-                    icon = "/usr/share/pixmaps/"+appicon
-                else:
-                    icon = missing_icon
-                
-        icon = re.sub(r' ','\ ', icon)
+            icon = missing_icon
+            
+        if print_info: return "",icon
+        
         try:
             pixbuf = GdkPixbuf.Pixbuf.new_from_file(icon)
         except:
-            icon_info = icon_theme.lookup_icon(missing_icon, icon_size, 0)
-            icon = icon_info.get_filename()
-            pixbuf = GdkPixbuf.Pixbuf.new_from_file(icon)
+            print("Cannot generate pixbuf from %s" % icon)
+            pixbuf = GdkPixbuf.Pixbuf.new_from_file(missing_icon)
 
         return pixbuf,icon
 
-    def add_item(self, print_info, store, filename, iftype):
-        appexec = DesktopEntry(filename).getExec()
-        appname = iftype+DesktopEntry(filename).getName()
-        appgname = DesktopEntry(filename).getGenericName()
-        appicon = DesktopEntry(filename).getIcon()
-        appdesc = DesktopEntry(filename).getComment()
-        appterm = DesktopEntry(filename).getTerminal()
-        if re.search(r'.local/share', filename):
+    def add_item(self, print_info, store, app, iftype):
+        appfilename = app.get_filename()
+        if not no_cache and appfilename in cache_dict:
+            pieces = cache_dict[appfilename].split("|")
+            appname = pieces[0]
+            appgname = pieces[1]
+            appexec = pieces[2]
+            appterm = pieces[3]
+            if appterm.lower() == "true": appterm = True 
+            else: appterm = False
+            appcategories = pieces[4]
+            appicon = pieces[5]
+            appdesc = pieces[6]
+            iconinfo=self.get_icon(appicon,print_info)
+        else:
+            from xdg.DesktopEntry import DesktopEntry
+            #appbaseexec = app.get_executable()
+            appname = iftype+app.get_name()
+            appgname = app.get_display_name()
+            appexec = app.get_commandline()
+            appterm = str(DesktopEntry(appfilename).getTerminal())
+            if appterm.lower() == "true": appterm = True 
+            else: appterm = False
+            appicon = app.get_icon()
+            appdesc = app.get_description()
+            if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
+            appcategories = app.get_categories()
+            appcategories = str(appcategories)
+            appcategories = appcategories.replace("'", "").replace("[", "").replace("]", "")
+            if not (appcategories): appcategories = 'Accessories'
+            iconinfo=self.get_icon(appicon,print_info)
+            if not no_cache:
+                text = open((cache_file), "a")
+                text.write ("%s|%s|%s|%s|%s|%s|%s|%s\n" % (appfilename,appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc)) 
+                text.close()
+
+        if (appgname):
+            appgname = " (" + appgname + ")"
+
+        if print_info:
+            #iconinfo=self.get_icon(None,appicon,print_info)
+            print(str(appfilename)+'|'+str(appname)+'|'+str(appgname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(iconinfo[1])+'|'+str(appdesc))
+            return
+
+        if re.search(r'.local/share', appfilename):
             local_file=": Custom User File"
             bgcolour=Gdk.RGBA.to_string(self.style.lookup_color("theme_unfocused_bg_color")[1])
         else:
             local_file=""
             bgcolour=Gdk.RGBA.to_string(self.style.lookup_color("theme_base_color")[1])
-        appcategories = DesktopEntry(filename).getCategories()
-        appcategories = str(appcategories)
-        appcategories = appcategories.replace("'", "").replace("[", "").replace("]", "")
-        if not (appcategories):
-            appcategories = 'Accessories'
-        if (appgname):
-            appgname = " (" + appgname + ")"
-        appcomb = appname + local_file + appgname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
-        
-        if appdesc == "": appdesc = "    ~~~~~~~~~~~~~~~    "
-        if appicon == "": appicon = missing_icon
-        
-        
-        if print_info:
-            iconinfo=self.get_icon(None,appicon)
-            print(str(filename)+'|'+str(appname)+'|'+str(appgname)+'|'+str(appexec)+'|'+str(appterm)+'|'+appcategories+'|'+str(iconinfo[1])+'|'+str(appdesc))
-        else:
-            iconinfo=self.get_icon(appicon)
-            pixbuf=iconinfo[0]
-            icon=iconinfo[1]
-            appcomb = appname + local_file + appgname + "\nDescription: " + appdesc + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
-            pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
             
-            categorysplit = appcategories.split(",")
-            for item in categorysplit:
-                item = item.strip(" :")
-                if item not in self.category_list:
-                     self.category_list.append(item)
-                
-            store.append([pixbuf, appcomb, appname, appgname, appdesc, appexec, appcategories, filename, appterm, icon, bgcolour])
-            store.set_sort_column_id(1,0)
-    
+        #iconinfo=self.get_icon(None,appicon,print_info)
+        pixbuf=iconinfo[0]
+        icon=iconinfo[1]
+        pixbuf = GdkPixbuf.Pixbuf.scale_simple(pixbuf, icon_size, icon_size,0)
+        appcomb = appname + local_file + appgname + "\nDescription: " + str(appdesc) + "\nExec: " + appexec + "\nCategories: " + appcategories + "\n"
+
+        categorysplit = appcategories.split(";")
+        for item in categorysplit:
+            item = item.strip(" :")
+            if item not in self.category_list and item:
+                    self.category_list.append(item)
+
+        store.append([pixbuf, appcomb, appname, appgname, appdesc, appexec, appcategories, appfilename, appterm, icon, bgcolour])
+        store.set_sort_column_id(1,0)
+            
     def make_store(self):
         self.store = None
         self.store = Gtk.ListStore(GdkPixbuf.Pixbuf,str,str,str,str,str,str,str,bool,str,str)
@@ -261,9 +296,10 @@ class mainWindow(Gtk.Window):
         #        filename = item[0]+"/"+"".join(item[2])
         #        self.add_item(store, False, filename, 'Personal: ')
         
-        for name in apps:
-            filename = name.get_filename()
-            self.add_item(False, self.store, filename, '')
+        print("before indexing:%s" % str(time.time() - startTime))
+        for app in apps:
+            self.add_item(False, self.store, app, '')
+        print("after indexing:%s" % str(time.time() - startTime))
         
         store_filter = self.store.filter_new()
         store_filter.set_visible_func(self.visible_cb)
@@ -459,7 +495,7 @@ class mainWindow(Gtk.Window):
             close.connect("clicked", lambda w: Gtk.main_quit())
         buttonbox.add(close)
         close.show()
-        
+        print("Overall:%s" % str(time.time() - startTime))
 
 def print_usage(exit_code = 1):
   print ("""Usage: %s [options]
@@ -470,15 +506,19 @@ Options:
                                                  Desktop File | App Name | App Command | Is Terminal App | App Icon
   --desktop (-d | -D)                          Run app-select as a desktop launcher
   --info (-i | -I)                             Get the info on a specific .desktop file
+  --no-cache                                   Run without using cache file
+  --refresh-cache                              Run and refresh the cache file
 """ % sys.argv[0])
   sys.exit(exit_code)
 
 try: opts, args = getopt.getopt(sys.argv[1:], "hsdi:HSDI:", 
-  ["help", "select", "desktop", "info="])
+  ["help", "select", "desktop", "info=", "no-cache", "refresh-cache"])
 except getopt.GetoptError: print_usage()
 
 pselect = False
 desktop = False
+no_cache = False
+refresh_cache = False
 for o, v in opts:
     if o in ("-s", "-S", "--select"): pselect = True 
     elif o in ("-h", "-H", "--help"): print_usage(0)
@@ -486,8 +526,22 @@ for o, v in opts:
     elif o in ("-i", "-I", "--info"): 
         mainWindow.add_item(mainWindow, True, None, v, '')
         sys.exit(1)
+    elif o in ("--no-cache"): no_cache = True
+    elif o in ("--refresh-cache"): refresh_cache = True
+    
+print("after options parser:%s" % str(time.time() - startTime))
 
+if not no_cache:
+    if not os.path.isfile(cache_file) or refresh_cache or os.stat(cache_file).st_mtime < os.stat("/usr/share/applications").st_mtime:
+        print("building or refreshing cache")
+        text = open((cache_file), "w")
+        text.close()
 
+    cache_dict={}
+    for line in open(cache_file, "r"):
+        pieces = line.split('|',1)
+        cache_dict[pieces[0]] = pieces[1].strip("\n")
+    
 win = mainWindow()
 win.connect("delete-event", Gtk.main_quit)
 import signal

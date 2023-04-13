@@ -1,0 +1,120 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# anticapitalista <anticapitalista@riseup.net>, 2023
+# Little Cat, 2023
+# Feri, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-03-06 16:23+0200\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: Feri, 2023\n"
+"Language-Team: Hungarian (https://www.transifex.com/anticapitalista/teams/10162/hu/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hu\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app-select:59
+msgid "Successfully updated"
+msgstr "Sikeresen frissítve"
+
+#: app-select:68
+msgid "Failed to update"
+msgstr ""
+
+#: app-select:76
+msgid "Type to filter..."
+msgstr "Írjon a szűréshez..."
+
+#: app-select:132
+msgid "Run Program"
+msgstr "Program futtatása"
+
+#: app-select:177
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ""
+": egyéni parancs futtatása nem sikerült\n"
+" "
+
+#: app-select:314
+msgid "Info"
+msgstr "Infó"
+
+#: app-select:314
+msgid "Name"
+msgstr "Név"
+
+#: app-select:314
+msgid "Generic Name"
+msgstr "Általános név"
+
+#: app-select:314
+msgid "Description"
+msgstr "Leírás"
+
+#: app-select:314
+msgid "Exec"
+msgstr "Futtatható"
+
+#: app-select:314
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: app-select:344
+msgid "Reload List"
+msgstr "Lista újratöltése"
+
+#: app-select:361
+msgid " App Select "
+msgstr "Alkalmazás választás"
+
+#: app-select:383
+msgid "Search / Filter: "
+msgstr "Keresés / szűrő:"
+
+#: app-select:406
+msgid "All"
+msgstr "Mind"
+
+#: app-select:406
+msgid "Name Only"
+msgstr "Csak név"
+
+#: app-select:406
+msgid "Generic Name Only"
+msgstr "Csak általános név"
+
+#: app-select:406
+msgid "Description Only"
+msgstr "Csak leírás"
+
+#: app-select:406
+msgid "Exec Only"
+msgstr "Csak futtatható"
+
+#: app-select:406
+msgid "Categories Only"
+msgstr "Csak kategóriák"
+
+#: app-select:428
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Szűrt eredmény megjelenítve\n"
+
+#: app-select:444
+msgid "  Display Columns  "
+msgstr "Megjelenített oszlopok"
