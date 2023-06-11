@@ -9,6 +9,10 @@
 #License: gplv3
 #Todo: add an option to autoselect and return information if passed a desktop file like app-select --select --item="/path/to/file.desktop"
 
+import time
+startTime = time.time()
+print("overall start:0")
+
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk, GObject, GLib, Gio, GdkPixbuf
@@ -25,6 +29,9 @@ import gettext
 gettext.install("app-select", "/usr/share/locale")
 ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale", fallback=True)
 p_ = ptranslate.gettext
+
+print("after imports:%s" % str(time.time() - startTime))
+
 
 apps = Gio.app_info_get_all()
 
@@ -60,7 +67,7 @@ class Success:
 class Error:
     def __init__(self, error):
         dlg = Gtk.MessageDialog(parent=None, flags=0, message_type=Gtk.MessageType.ERROR, buttons=Gtk.ButtonsType.OK, text="Error")
-        dlg.set_title(_("Failed to updated"))
+        dlg.set_title(_("Failed to update"))
         dlg.format_secondary_text(error)
         dlg.run()
         dlg.destroy()

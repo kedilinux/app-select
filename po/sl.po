@@ -1,0 +1,118 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Arnold Marko <arnold.marko@gmail.com>, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-03-06 16:23+0200\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: Arnold Marko <arnold.marko@gmail.com>, 2023\n"
+"Language-Team: Slovenian (https://www.transifex.com/anticapitalista/teams/10162/sl/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sl\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+#: app-select:59
+msgid "Successfully updated"
+msgstr "Uspešno posodobljeno"
+
+#: app-select:68
+msgid "Failed to update"
+msgstr "Posodobitev ni bila uspešna"
+
+#: app-select:76
+msgid "Type to filter..."
+msgstr "Tipkajte za filter..."
+
+#: app-select:132
+msgid "Run Program"
+msgstr "Zaženi program"
+
+#: app-select:177
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ""
+": ukaza po meri ni bilo mogoče izvesti\n"
+" "
+
+#: app-select:314
+msgid "Info"
+msgstr "Informacije"
+
+#: app-select:314
+msgid "Name"
+msgstr "Ime"
+
+#: app-select:314
+msgid "Generic Name"
+msgstr "Generično ime"
+
+#: app-select:314
+msgid "Description"
+msgstr "Opis"
+
+#: app-select:314
+msgid "Exec"
+msgstr "Izvršna"
+
+#: app-select:314
+msgid "Categories"
+msgstr "Kategorije"
+
+#: app-select:344
+msgid "Reload List"
+msgstr "Ponovno naloži seznam"
+
+#: app-select:361
+msgid " App Select "
+msgstr "Izbira aplikacije"
+
+#: app-select:383
+msgid "Search / Filter: "
+msgstr "Iskanje / filter:"
+
+#: app-select:406
+msgid "All"
+msgstr "Vse"
+
+#: app-select:406
+msgid "Name Only"
+msgstr "Zgolj ime"
+
+#: app-select:406
+msgid "Generic Name Only"
+msgstr "Zgolj generično ime"
+
+#: app-select:406
+msgid "Description Only"
+msgstr "Zgolj opis"
+
+#: app-select:406
+msgid "Exec Only"
+msgstr "Zgolj izvršna"
+
+#: app-select:406
+msgid "Categories Only"
+msgstr "Zgolj kategorije"
+
+#: app-select:428
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Prikaz filtriranih rezultatov\n"
+
+#: app-select:444
+msgid "  Display Columns  "
+msgstr "Prikaz stolpcev"
