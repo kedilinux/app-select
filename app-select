@@ -25,7 +25,6 @@ import gettext
 gettext.install("app-select", "/usr/share/locale")
 ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale", fallback=True)
 p_ = ptranslate.gettext
-import time
 
 #SETTINGS:
 #Change below to your favourite terminal if not using antix desktop-defaults
