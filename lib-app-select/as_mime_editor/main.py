@@ -74,45 +74,46 @@ class add_mime(Gtk.Dialog):
         
          
 class mainWindow(Gtk.Window):
-    def apply(self,item,app_file):
+    def apply(self,item):
+        print(self.app_file)
         for row in self.store:
             if row[2] == True:
                 mime_type = row[0].strip(" ")
                 try: 
                     Gio.AppInfo.set_as_default_for_type(self.app_info, mime_type)
                 except:
-                    Error( _("Could not set %s as default for %s" % (app_file, mime_type)))
+                    Error( _("Could not set %s as default for %s" % (self.app_file, mime_type)))
     
-        if re.search("/*.*/.local/share/applications/", app_file):
-            base_filename=os.path.basename(app_file)
-            app_info_local=Gio.DesktopAppInfo.new_from_filename(app_file)
-            if re.search("/antix/", app_file):
+        if re.search("/*.*/.local/share/applications/", self.app_file):
+            base_filename=os.path.basename(self.app_file)
+            app_info_local=Gio.DesktopAppInfo.new_from_filename(self.app_file)
+            if re.search("/antix/", self.app_file):
                 app_file_system=("/usr/share/applications/antix/%s" % base_filename)
             else:
                 app_file_system=("/usr/share/applications/%s" % base_filename)
 
             app_info_system=Gio.DesktopAppInfo.new_from_filename(app_file_system)
-            if Gio.AppInfo.equal:
-                os.remove(app_file)
+            #if Gio.AppInfo.equal(app_info_local, app_info_system):
+            #    os.remove(self.app_file)
                 
         self.close()
     
     def on_cell_toggled(self, renderertoggle, treepath):
         self.store[treepath][2] = not self.store[treepath][2]
         
-    def write_file(self, app_file, new_mime_list, replace_mime):
-        if re.search("/usr/*.*/applications/antix/", app_file):
+    def write_file(self, new_mime_list, replace_mime):
+        if re.search("/usr/*.*/applications/antix/", self.app_file):
             if not os.path.exists(os.path.expanduser("~/.local/share/applications/antix")):
                 os.makedirs(os.path.expanduser("~/.local/share/applications/antix"))
-            os.system("cp %s ~/.local/share/applications/antix/%s" % (app_file, os.path.basename(app_file)))
-            app_file = os.path.expanduser("~/.local/share/applications/antix/%s" % (os.path.basename(app_file)))
-        elif re.search("/usr/*.*/applications/", app_file):
-            os.system("cp %s ~/.local/share/applications/%s" % (app_file, os.path.basename(app_file)))
-            app_file = os.path.expanduser("~/.local/share/applications/%s" % (os.path.basename(app_file)))
+            os.system("cp %s ~/.local/share/applications/antix/%s" % (self.app_file, os.path.basename(self.app_file)))
+            self.app_file = os.path.expanduser("~/.local/share/applications/antix/%s" % (os.path.basename(self.app_file)))
+        elif re.search("/usr/*.*/applications/", self.app_file):
+            os.system("cp %s ~/.local/share/applications/%s" % (self.app_file, os.path.basename(self.app_file)))
+            self.app_file = os.path.expanduser("~/.local/share/applications/%s" % (os.path.basename(self.app_file)))
             
-        self.app_info = Gio.DesktopAppInfo.new_from_filename(app_file)
+        self.app_info = Gio.DesktopAppInfo.new_from_filename(self.app_file)
             
-        with open(app_file, 'r', encoding='utf-8') as file:
+        with open(self.app_file, 'r', encoding='utf-8') as file:
             text = file.readlines()
         file.close()
             
@@ -129,11 +130,11 @@ class mainWindow(Gtk.Window):
         else:
             del found
             
-        with open(app_file, 'w', encoding='utf-8') as file:
+        with open(self.app_file, 'w', encoding='utf-8') as file:
             file.writelines(text)
         file.close()
     
-    def run_add_mime(self, widget, app_file):
+    def run_add_mime(self, widget):
         dialog = add_mime(self)
         response = dialog.run()
         new_mime_list=""
@@ -152,11 +153,11 @@ class mainWindow(Gtk.Window):
                     Gio.AppInfo.add_supports_type(self.app_info, row[0])
                     self.store.append([row[0], default_app, True])
                     
-            self.write_file(app_file, new_mime_list, False)
+            self.write_file(new_mime_list, False)
         
         dialog.destroy()
         
-    def run_remove_mime(self, widget, app_file):
+    def run_remove_mime(self, widget):
         new_mime_list=""
         for row in self.store:
             if row[2] == True:
@@ -165,11 +166,11 @@ class mainWindow(Gtk.Window):
                     Gio.AppInfo.remove_supports_type(self.app_info, mime_type)
                     self.store.remove(row.iter)
                 except:
-                    Error(_("Could not remove %s from mime types for %s" %  (mime_type, app_file)))
+                    Error(_("Could not remove %s from mime types for %s" %  (mime_type, self.app_file)))
             else:
                 new_mime_list+="%s;" % row[0]
         
-        self.write_file(app_file, new_mime_list, True)
+        self.write_file(new_mime_list, True)
 
     def __init__(self,mime_list,app_file,app_name):
         Gtk.Window.__init__(self)
@@ -177,6 +178,8 @@ class mainWindow(Gtk.Window):
         self.set_border_width(10)
         self.set_title(_(" App Select - mime editor"))
         self.show()
+        
+        self.app_file=app_file
         
         window_grid = Gtk.Grid()
         self.add(window_grid)
@@ -188,7 +191,7 @@ class mainWindow(Gtk.Window):
         window_grid.attach(sw, 1,1,3,1)
         sw.show()
         
-        self.app_info = Gio.DesktopAppInfo.new_from_filename(app_file)
+        self.app_info = Gio.DesktopAppInfo.new_from_filename(self.app_file)
         
         self.store = Gtk.ListStore(str,str,bool)
         for i, item in enumerate(re.split(';', mime_list)):
@@ -219,17 +222,17 @@ class mainWindow(Gtk.Window):
         self.treeview.show()
         
         add_mime_button = Gtk.Button.new_from_icon_name("gtk-add", Gtk.IconSize(1))
-        add_mime_button.connect("clicked", self.run_add_mime, app_file)
+        add_mime_button.connect("clicked", self.run_add_mime)
         window_grid.attach(add_mime_button, 1,2,1,1) 
         add_mime_button.show()
         
         remove_mime_button = Gtk.Button.new_from_icon_name("gtk-remove", Gtk.IconSize(1))
-        remove_mime_button.connect("clicked", self.run_remove_mime, app_file)
+        remove_mime_button.connect("clicked", self.run_remove_mime)
         window_grid.attach(remove_mime_button, 2,2,1,1) 
         remove_mime_button.show()
         
         select = Gtk.Button.new_from_icon_name("gtk-apply", Gtk.IconSize(1))
-        select.connect("clicked", self.apply, app_file)
+        select.connect("clicked", self.apply)
         window_grid.attach(select, 3,2,1,1) 
         select.set_can_default(True)
         select.grab_default()
