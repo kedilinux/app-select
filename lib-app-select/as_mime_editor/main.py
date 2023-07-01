@@ -205,11 +205,7 @@ class mainWindow(Gtk.Window):
             default_app_info = Gio.AppInfo.get_default_for_type(re.sub(' ', '', item), False)
             if default_app_info:
                 default_app = default_app_info.get_name()
-            else:
-                default_app = "None"
-            self.store.append([item, default_app, False])# self.mime_dictionary[item]])
-            #for item in Gio.AppInfo.get_all_for_type(re.sub(' ', '', item)):
-            #    print ("optional app: "+item.get_name())
+                self.store.append([item, default_app, False])
         
         self.treeview = Gtk.TreeView()
         self.treeview.set_model(self.store)
