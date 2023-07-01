@@ -75,7 +75,6 @@ class add_mime(Gtk.Dialog):
          
 class mainWindow(Gtk.Window):
     def apply(self,item):
-        print(self.app_file)
         for row in self.store:
             if row[2] == True:
                 mime_type = row[0].strip(" ")
@@ -84,17 +83,25 @@ class mainWindow(Gtk.Window):
                 except:
                     Error( _("Could not set %s as default for %s" % (self.app_file, mime_type)))
     
-        if re.search("/*.*/.local/share/applications/", self.app_file):
-            base_filename=os.path.basename(self.app_file)
-            app_info_local=Gio.DesktopAppInfo.new_from_filename(self.app_file)
-            if re.search("/antix/", self.app_file):
-                app_file_system=("/usr/share/applications/antix/%s" % base_filename)
-            else:
-                app_file_system=("/usr/share/applications/%s" % base_filename)
+        # if re.search("/*.*/.local/share/applications/", self.app_file):
+            # base_filename=os.path.basename(self.app_file)
+            # app_info_local=Gio.DesktopAppInfo.new_from_filename(self.app_file)
+            # if re.search("/antix/", self.app_file):
+                # app_file_system=("/usr/share/applications/antix/%s" % base_filename)
+            # else:
+                # app_file_system=("/usr/share/applications/%s" % base_filename)
 
-            app_info_system=Gio.DesktopAppInfo.new_from_filename(app_file_system)
-            #if Gio.AppInfo.equal(app_info_local, app_info_system):
-            #    os.remove(self.app_file)
+            # app_info_system=Gio.DesktopAppInfo.new_from_filename(app_file_system)
+            
+            # if Gio.AppInfo.equal(app_info_local, app_info_system):
+                # app_local_mtypes = str(app_info_local.get_supported_types())
+                # app_local_mtypes = app_local_mtypes.replace("'", "").replace("[", "").replace("]", "").replace(",",";")
+                
+                # app_system_mtypes = str(app_info_system.get_supported_types())
+                # app_system_mtypes = app_system_mtypes.replace("'", "").replace("[", "").replace("]", "").replace(",",";")
+                
+                # if app_local_mtypes == app_system_mtypes:
+                    # os.remove(self.app_file)
                 
         self.close()
     

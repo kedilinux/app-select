@@ -354,7 +354,7 @@ class mainWindow(Gtk.Window):
         appname = model.get_value(tree_iter,2)
         filepath = model.get_value(tree_iter,7)
         mime_list = model.get_value(tree_iter,11)
- 
+        
         mime_editor.mainWindow(mime_list,filepath,appname)
         if not no_cache:
             cache_dict.pop(filepath, None)
@@ -363,7 +363,6 @@ class mainWindow(Gtk.Window):
             file.close()
             for index, line in enumerate(text):
                 if re.search(filepath, line):
-                    print("found line: %s" % line)
                     text[index] = ""
             with open(cache_file, 'w', encoding='utf-8') as file:
                 file.writelines(text)
