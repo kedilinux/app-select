@@ -26,6 +26,8 @@ gettext.install("app-select", "/usr/share/locale")
 ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale", fallback=True)
 p_ = ptranslate.gettext
 
+apps = Gio.app_info_get_all()
+
 #SETTINGS:
 #Change below to your favourite terminal if not using antix desktop-defaults
 term_app = 'desktop-defaults-run -t '
@@ -232,7 +234,6 @@ class mainWindow(Gtk.Window):
                 text = open((cache_file), "a")
                 text.write ("%s|%s|%s|%s|%s|%s|%s|%s|%s\n" % (appfilename,appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc,appmtypes)) 
                 text.close()
-                cache_dict[appfilename] = "%s|%s|%s|%s|%s|%s|%s|%s\n" % (appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc,appmtypes)
 
         if (appgname):
             appgname = " (" + appgname + ")"
@@ -280,7 +281,7 @@ class mainWindow(Gtk.Window):
         #    if item[2]:
         #        filename = item[0]+"/"+"".join(item[2])
         #        self.add_item(store, False, filename, 'Personal: ')
-        apps = Gio.app_info_get_all()
+        
         for app in apps:
             self.add_item(False, self.store, app, '')
         
@@ -345,30 +346,16 @@ class mainWindow(Gtk.Window):
             self.action_menu.popup(None, None, None, None, event.button, event.time)
             
     def mime(self, widget):
-        global cache_dict
-        global cache_file
         tree_selection = self.treeview.get_selection()
         (model, pathlist) = tree_selection.get_selected_rows()
         tree_iter = model.get_iter(pathlist)
         appname = model.get_value(tree_iter,2)
         filepath = model.get_value(tree_iter,7)
         mime_list = model.get_value(tree_iter,11)
-        
-        mime_editor.mainWindow(mime_list,filepath,appname)
-        if not no_cache:
-            cache_dict.pop(filepath, None)
-            with open(cache_file, 'r', encoding='utf-8') as file:
-                text = file.readlines()
-            file.close()
-            for index, line in enumerate(text):
-                if re.search(filepath, line):
-                    text[index] = ""
-            with open(cache_file, 'w', encoding='utf-8') as file:
-                file.writelines(text)
-            file.close()
-            
-        self.refresh_treeview(self, False)
-        self.treeview.set_cursor(0)
+        if mime_list:
+            mime_editor.mainWindow(mime_list,filepath,appname)
+        else:
+            Error(_("No mime type associations available for %s" % appname))
     
     def __init__(self):
         Gtk.Window.__init__(self)
@@ -563,8 +550,6 @@ pselect = False
 desktop = False
 no_cache = False
 refresh_cache = False
-cache_dict={}
-
 for o, v in opts:
     if o in ("-s", "-S", "--select"): pselect = True 
     elif o in ("-h", "-H", "--help"): print_usage(0)
@@ -576,11 +561,12 @@ for o, v in opts:
     elif o in ("--refresh-cache"): refresh_cache = True
     
 if not no_cache:
-    if not os.path.isfile(cache_file) or refresh_cache or os.stat(cache_file).st_mtime < os.stat("/usr/share/applications").st_mtime or os.stat(cache_file).st_mtime < os.stat(os.path.expanduser("~/.local/share/applications/")).st_mtime:
+    if not os.path.isfile(cache_file) or refresh_cache or os.stat(cache_file).st_mtime < os.stat("/usr/share/applications").st_mtime:
         print("building or refreshing cache")
         text = open((cache_file), "w")
         text.close()
 
+    cache_dict={}
     for line in open(cache_file, "r"):
         if len(line.split('|')) < 9: 
             text = open((cache_file), "w")

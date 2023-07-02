@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-06 16:23+0200\n"
+"POT-Creation-Date: 2023-05-22 14:21+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,94 +17,120 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: app-select:59
+#: app-select:54
 msgid "Successfully updated"
 msgstr ""
 
-#: app-select:68
+#: app-select:63
 msgid "Failed to update"
 msgstr ""
 
-#: app-select:76
+#: app-select:71
 msgid "Type to filter..."
 msgstr ""
 
-#: app-select:132
-msgid "Run Program"
-msgstr ""
-
-#: app-select:177
+#: app-select:160
 msgid ""
 ": could not run custom command\n"
 " "
 msgstr ""
 
-#: app-select:314
+#: app-select:182
+msgid "Cannot get filename for icon"
+msgstr ""
+
+#: app-select:194
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr ""
+
+#: app-select:298
 msgid "Info"
 msgstr ""
 
-#: app-select:314
+#: app-select:298
 msgid "Name"
 msgstr ""
 
-#: app-select:314
+#: app-select:298
 msgid "Generic Name"
 msgstr ""
 
-#: app-select:314
+#: app-select:298
 msgid "Description"
 msgstr ""
 
-#: app-select:314
+#: app-select:298
 msgid "Exec"
 msgstr ""
 
-#: app-select:314
+#: app-select:298
 msgid "Categories"
 msgstr ""
 
-#: app-select:344
+#: app-select:298 app-select:409
+msgid "Mime Type"
+msgstr ""
+
+#: app-select:331
 msgid "Reload List"
 msgstr ""
 
-#: app-select:361
+#: app-select:358
+#, python-format
+msgid "No mime type associations available for %s"
+msgstr ""
+
+#: app-select:364
 msgid " App Select "
 msgstr ""
 
-#: app-select:383
+#: app-select:386
 msgid "Search / Filter: "
 msgstr ""
 
-#: app-select:406
+#: app-select:409
 msgid "All"
 msgstr ""
 
-#: app-select:406
+#: app-select:409
 msgid "Name Only"
 msgstr ""
 
-#: app-select:406
+#: app-select:409
 msgid "Generic Name Only"
 msgstr ""
 
-#: app-select:406
+#: app-select:409
 msgid "Description Only"
 msgstr ""
 
-#: app-select:406
+#: app-select:409
 msgid "Exec Only"
 msgstr ""
 
-#: app-select:406
+#: app-select:409
 msgid "Categories Only"
 msgstr ""
 
-#: app-select:428
+#: app-select:409
+msgid "Local User File"
+msgstr ""
+
+#: app-select:431
 msgid ""
 "\n"
 "Displaying filtered results\n"
 msgstr ""
 
-#: app-select:444
+#: app-select:447
 msgid "  Display Columns  "
+msgstr ""
+
+#: app-select:474
+msgid "Run Program"
+msgstr ""
+
+#: app-select:480
+msgid "Configure Mime Types"
 msgstr ""
