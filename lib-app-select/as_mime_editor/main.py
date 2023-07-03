@@ -83,25 +83,20 @@ class mainWindow(Gtk.Window):
                 except:
                     Error( _("Could not set %s as default for %s" % (self.app_file, mime_type)))
     
-        # if re.search("/*.*/.local/share/applications/", self.app_file):
-            # base_filename=os.path.basename(self.app_file)
-            # app_info_local=Gio.DesktopAppInfo.new_from_filename(self.app_file)
-            # if re.search("/antix/", self.app_file):
-                # app_file_system=("/usr/share/applications/antix/%s" % base_filename)
-            # else:
-                # app_file_system=("/usr/share/applications/%s" % base_filename)
-
-            # app_info_system=Gio.DesktopAppInfo.new_from_filename(app_file_system)
+        if re.search("/*.*/.local/share/applications/", self.app_file):
+            base_filename=os.path.basename(self.app_file)
+            app_info_local=Gio.DesktopAppInfo.new_from_filename(self.app_file)
+            app_info_system=Gio.DesktopAppInfo.new_from_filename("/usr/share/applications/%s" % base_filename)
             
-            # if Gio.AppInfo.equal(app_info_local, app_info_system):
-                # app_local_mtypes = str(app_info_local.get_supported_types())
-                # app_local_mtypes = app_local_mtypes.replace("'", "").replace("[", "").replace("]", "").replace(",",";")
+            if Gio.AppInfo.equal(app_info_local, app_info_system):
+                app_local_mtypes = str(app_info_local.get_supported_types())
+                app_local_mtypes = app_local_mtypes.replace("'", "").replace("[", "").replace("]", "").replace(",",";")
                 
-                # app_system_mtypes = str(app_info_system.get_supported_types())
-                # app_system_mtypes = app_system_mtypes.replace("'", "").replace("[", "").replace("]", "").replace(",",";")
+                app_system_mtypes = str(app_info_system.get_supported_types())
+                app_system_mtypes = app_system_mtypes.replace("'", "").replace("[", "").replace("]", "").replace(",",";")
                 
-                # if app_local_mtypes == app_system_mtypes:
-                    # os.remove(self.app_file)
+                if app_local_mtypes == app_system_mtypes:
+                    os.remove(self.app_file)
                 
         self.close()
     
@@ -109,14 +104,10 @@ class mainWindow(Gtk.Window):
         self.store[treepath][2] = not self.store[treepath][2]
         
     def write_file(self, new_mime_list, replace_mime):
-        if re.search("/usr/*.*/applications/antix/", self.app_file):
-            if not os.path.exists(os.path.expanduser("~/.local/share/applications/antix")):
-                os.makedirs(os.path.expanduser("~/.local/share/applications/antix"))
-            os.system("cp %s ~/.local/share/applications/antix/%s" % (self.app_file, os.path.basename(self.app_file)))
-            self.app_file = os.path.expanduser("~/.local/share/applications/antix/%s" % (os.path.basename(self.app_file)))
-        elif re.search("/usr/*.*/applications/", self.app_file):
-            os.system("cp %s ~/.local/share/applications/%s" % (self.app_file, os.path.basename(self.app_file)))
-            self.app_file = os.path.expanduser("~/.local/share/applications/%s" % (os.path.basename(self.app_file)))
+        if re.search("/usr/*.*/applications/", self.app_file):
+            app_file_basename=os.path.basename(self.app_file)
+            os.system("cp %s ~/.local/share/applications/%s" % (self.app_file, app_file_basename))
+            self.app_file = os.path.expanduser("~/.local/share/applications/%s" % app_file_basename)
             
         self.app_info = Gio.DesktopAppInfo.new_from_filename(self.app_file)
             
