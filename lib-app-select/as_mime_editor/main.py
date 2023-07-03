@@ -3,9 +3,9 @@
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk, GObject, GLib, Gio, GdkPixbuf
+import signal
 import gettext
 import re
-import os
 gettext.install("app-select", "/usr/share/locale")
         
 class Error:
@@ -16,70 +16,13 @@ class Error:
         dlg.run()
         dlg.destroy()
 
-class add_mime(Gtk.Dialog):
-    def on_cell_toggled(self, renderertoggle, treepath):
-        self.all_mime_store[treepath][1] = not self.all_mime_store[treepath][1]
-        
-    def __init__(self, parent):
-        super().__init__(title="%s" % _('app-select - mime editor - add mime'), transient_for=parent, flags=0)
-        self.add_buttons(
-            Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_ADD, Gtk.ResponseType.OK
-        )
-
-        self.set_default_size(640,480)
-        
-        sw = Gtk.ScrolledWindow()
-        sw.set_hexpand(True)
-        sw.set_vexpand(True)
-        sw.show()
-        
-        self.all_mime_store = Gtk.ListStore(str,bool) 
-        for line in open("/etc/mime.types", "r"):
-            sline = line.strip()
-            if not sline.startswith("#") and sline:
-                mime_line = re.split(r'\t+', sline)
-                mime_type = mime_line[0]
-                self.all_mime_store.append([mime_type, False])
-        
-        treeview = Gtk.TreeView()
-        treeview.set_model(self.all_mime_store)
-        treeview.set_enable_search(True)
-        for i, column_title in enumerate([_("Mime Type"), _("Select")]):
-            if i == 1:
-                renderertoggle = Gtk.CellRendererToggle()
-                renderertoggle.connect("toggled", self.on_cell_toggled)
-                column = Gtk.TreeViewColumn(column_title, renderertoggle, active=1)
-            else:
-                column = Gtk.TreeViewColumn(column_title, Gtk.CellRendererText(), text=i)
-            column.set_visible(True)
-            treeview.append_column(column)
-        
-        treeview.set_headers_visible(True)
-        sw.add(treeview)
-        treeview.show()
-        
-        vbox = Gtk.VBox()
-        sw.add(vbox)
-        vbox.show()
-        
-        for i in range(10):
-            label = Gtk.Label()
-            label.set_text("This is a test")
-            vbox.pack_start(label, 0,0,0)
-            label.show()
-
-        box = self.get_content_area()
-        box.add(sw)
-        self.show_all()
-        
-         
 class mainWindow(Gtk.Window):
-    def apply(self,item):
+    def apply(self,item,app_file):
         for row in self.store:
             if row[2] == True:
                 mime_type = row[0].strip(" ")
                 try: 
-                    Gio.AppInfo.set_as_default_for_type(self.app_info, mime_type)
+                    Gio.AppInfo.set_as_default_for_type(Gio.DesktopAppInfo.new_from_filename(app_file), mime_type)
                 except:
                     Error( _("Could not set %s as default for %s" % (self.app_file, mime_type)))
     
@@ -177,8 +120,6 @@ class mainWindow(Gtk.Window):
         self.set_title(_(" App Select - mime editor"))
         self.show()
         
-        self.app_file=app_file
-        
         window_grid = Gtk.Grid()
         self.add(window_grid)
         window_grid.show()
@@ -186,17 +127,15 @@ class mainWindow(Gtk.Window):
         sw = Gtk.ScrolledWindow()
         sw.set_hexpand(True)
         sw.set_vexpand(True)
-        window_grid.attach(sw, 1,1,3,1)
+        window_grid.attach(sw, 1,1,1,1)
         sw.show()
-        
-        self.app_info = Gio.DesktopAppInfo.new_from_filename(self.app_file)
         
         self.store = Gtk.ListStore(str,str,bool)
         for i, item in enumerate(re.split(';', mime_list)):
-            default_app_info = Gio.AppInfo.get_default_for_type(re.sub(' ', '', item), False)
-            if default_app_info:
-                default_app = default_app_info.get_name()
-                self.store.append([item, default_app, False])
+            default_app = Gio.AppInfo.get_default_for_type(re.sub(' ', '', item), False).get_name()
+            self.store.append([item, default_app, False])# self.mime_dictionary[item]])
+            #for item in Gio.AppInfo.get_all_for_type(re.sub(' ', '', item)):
+            #    print ("optional app: "+item.get_name())
         
         self.treeview = Gtk.TreeView()
         self.treeview.set_model(self.store)
@@ -215,19 +154,9 @@ class mainWindow(Gtk.Window):
         sw.add(self.treeview)
         self.treeview.show()
         
-        add_mime_button = Gtk.Button.new_from_icon_name("gtk-add", Gtk.IconSize(1))
-        add_mime_button.connect("clicked", self.run_add_mime)
-        window_grid.attach(add_mime_button, 1,2,1,1) 
-        add_mime_button.show()
-        
-        remove_mime_button = Gtk.Button.new_from_icon_name("gtk-remove", Gtk.IconSize(1))
-        remove_mime_button.connect("clicked", self.run_remove_mime)
-        window_grid.attach(remove_mime_button, 2,2,1,1) 
-        remove_mime_button.show()
-        
         select = Gtk.Button.new_from_icon_name("gtk-apply", Gtk.IconSize(1))
-        select.connect("clicked", self.apply)
-        window_grid.attach(select, 3,2,1,1) 
+        select.connect("clicked", self.apply, app_file)
+        window_grid.attach(select, 1,2,2,1) 
         select.set_can_default(True)
         select.grab_default()
         select.show()
