@@ -71,6 +71,8 @@ class mainWindow(Gtk.Window):
         self.searchentry.show()
         
     def clearsearch(self,widget):
+        self.searchcombo.set_active(0)
+        self.searchcombo.show()
         self.categorycombo.set_active(0)
         self.categorycombo.hide()
         self.buildsearch()
@@ -84,7 +86,7 @@ class mainWindow(Gtk.Window):
         search_query = self.searchentry.get_text().lower()
         
         self.treeview.set_cursor(0)
-        if search_query != "" or active_category in [6,7]:
+        if search_query != "" or active_category in [6,7,8]:
             self.filter_message_box.show()
         else:
             self.filter_message_box.hide()
@@ -106,8 +108,14 @@ class mainWindow(Gtk.Window):
         if active_category == 6:
             self.searchentry.set_text("/")
             active_category = 11
+            self.searchentry.hide()
         elif active_category == 7:
             self.searchentry.set_text(".local/share")
+            self.searchentry.hide()
+        elif active_category == 8:
+            self.searchentry.set_text("X-Personal")
+            self.searchentry.hide()
+            active_category = 6
         else: active_category = active_category +1
         
         search_query = self.searchentry.get_text().lower()
@@ -243,7 +251,10 @@ class mainWindow(Gtk.Window):
             return
 
         if re.search(r'.local/share', appfilename):
-            local_file=": Custom User File"
+            if re.search (r'X-Personal', appcategories):
+                local_file=_(": Personal Menu File")
+            else:
+                local_file=_(": Custom User File")
             bgcolour=Gdk.RGBA.to_string(self.style.lookup_color("theme_unfocused_bg_color")[1])
         else:
             local_file=""
@@ -419,7 +430,7 @@ class mainWindow(Gtk.Window):
         grid.attach(searchhbox, 3, 1, 1, 1)
         searchhbox.show()
         
-        categories = [_("All"),  _("Name Only"), _("Generic Name Only"), _("Description Only"), _("Exec Only"),_("Categories Only"),_("Mime Type"),_("Local User File")]
+        categories = [_("All"),  _("Name Only"), _("Generic Name Only"), _("Description Only"), _("Exec Only"),_("Categories Only"),_("Mime Type"),_("Local User Apps"),_("Personal Menu Apps")]
         self.searchcombo = Gtk.ComboBoxText()
         self.searchcombo.set_entry_text_column(0)
         searchhbox.pack_start(self.searchcombo, 1,1,1)
