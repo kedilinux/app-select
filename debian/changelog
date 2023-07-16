@@ -1,3 +1,16 @@
+app-select-antix (2.0.2) unstable; urgency=medium
+
+  * 14 locales for app-select-plugins added
+
+ -- anticapitalista <antix@operamail.com>  Sat, 08 Jul 2023 19:55:14 +0300
+
+app-select-antix (2.0.1) unstable; urgency=medium
+
+  * dave's edits
+  * desktop file in usr/share/applications
+
+ -- anticapitalista <antix@operamail.com>  Mon, 03 Jul 2023 18:26:11 +0300
+
 app-select-antix (2.0.0) unstable; urgency=medium
 
   * bump version for next generation app-select

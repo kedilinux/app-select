@@ -1,0 +1,54 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Henry Oquist <henryoquist@nomalm.se>, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-05-22 14:21+0300\n"
+"PO-Revision-Date: 2023-07-05 16:37+0000\n"
+"Last-Translator: Henry Oquist <henryoquist@nomalm.se>, 2023\n"
+"Language-Team: Swedish (https://app.transifex.com/anticapitalista/teams/10162/sv/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app-select.conf:13
+msgid "Open in text editor"
+msgstr "Öppna i en textredigerare"
+
+#: app-select.conf:14
+msgid "View icon"
+msgstr "Se ikon"
+
+#: app-select.conf:15
+msgid "Open in add-desktop"
+msgstr "Öppna i add-desktop"
+
+#: app-select.conf:16
+msgid "+ Send icon to the toolbar"
+msgstr "+ Sänd ikon till verktygsfältet"
+
+#: app-select.conf:17
+msgid "- Remove this icon from the toolbar (if it is there)"
+msgstr "- Ta bort denna ikon från verktygsfältet (om den är där)"
+
+#: app-select.conf:18
+msgid "+ Send app to Personal menu"
+msgstr "+ Sänd app till personlig meny"
+
+#: app-select.conf:19
+msgid "- Remove this app from Personal Menu (if it is there)"
+msgstr "- Ta bort denna app från personlig meny (om den är där)"
+
+#: app-select.conf:20
+msgid "+ Send icon to the (zzz) Desktop"
+msgstr "+ Sänd ikon till (zzz) Skrivbord"
