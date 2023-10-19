@@ -4,6 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
+# Ioannis LM, 2023
 # anticapitalista <anticapitalista@riseup.net>, 2023
 # 
 #, fuzzy
@@ -11,101 +12,124 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-06 16:23+0200\n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
 "PO-Revision-Date: 2023-03-06 14:20+0000\n"
 "Last-Translator: anticapitalista <anticapitalista@riseup.net>, 2023\n"
-"Language-Team: Greek (https://www.transifex.com/anticapitalista/teams/10162/el/)\n"
+"Language-Team: Greek (https://app.transifex.com/anticapitalista/teams/10162/el/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: el\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: app-select:59
+#: app-select:52
 msgid "Successfully updated"
-msgstr "επιτυχής ενημέρωση"
+msgstr "Επιτυχής ενημέρωση"
 
-#: app-select:68
+#: app-select:61
 msgid "Failed to update"
 msgstr "Η ενημέρωση απέτυχε"
 
-#: app-select:76
+#: app-select:69
 msgid "Type to filter..."
-msgstr "Πληκτρολογήστε για να φιλτράρετε..."
+msgstr "Πληκτρολογήστε φίλτρο..."
 
-#: app-select:132
-msgid "Run Program"
-msgstr "Εκτέλεση προγράμματος"
-
-#: app-select:177
+#: app-select:166
 msgid ""
 ": could not run custom command\n"
 " "
-msgstr ": δεν ήταν δυνατή η εκτέλεση προσαρμοσμένης εντολής"
+msgstr ": δεν ήταν δυνατή η εκτέλεση της προσαρμοσμένης εντολής"
 
-#: app-select:314
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Δεν είναι δυνατή η λήψη ονόματος αρχείου για το εικονίδιο"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "Δεν είναι δυνατή η δημιουργία pixbuf από %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Αρχείο προσωπικού μενού"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr ": Προσαρμοσμένο αρχείο χρήστη"
+
+#: app-select:308
 msgid "Info"
 msgstr "Πληροφορίες"
 
-#: app-select:314
+#: app-select:308
 msgid "Name"
 msgstr "Όνομα"
 
-#: app-select:314
+#: app-select:308
 msgid "Generic Name"
-msgstr "Γενικό Όνομα"
+msgstr "Γενικό όνομα"
 
-#: app-select:314
+#: app-select:308
 msgid "Description"
 msgstr "Περιγραφή"
 
-#: app-select:314
+#: app-select:308
 msgid "Exec"
 msgstr "Exec"
 
-#: app-select:314
+#: app-select:308
 msgid "Categories"
 msgstr "Κατηγορίες"
 
-#: app-select:344
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "Τύπος MIME"
+
+#: app-select:341
 msgid "Reload List"
 msgstr "Επαναφόρτωση λίστας"
 
-#: app-select:361
+#: app-select:388
 msgid " App Select "
 msgstr "Επιλογή εφαρμογής"
 
-#: app-select:383
+#: app-select:410
 msgid "Search / Filter: "
 msgstr "Αναζήτηση / Φίλτρο:"
 
-#: app-select:406
+#: app-select:433
 msgid "All"
 msgstr "Όλες"
 
-#: app-select:406
+#: app-select:433
 msgid "Name Only"
 msgstr "Μόνο όνομα"
 
-#: app-select:406
+#: app-select:433
 msgid "Generic Name Only"
 msgstr "Μόνο γενικό όνομα"
 
-#: app-select:406
+#: app-select:433
 msgid "Description Only"
 msgstr "Μόνο Περιγραφή"
 
-#: app-select:406
+#: app-select:433
 msgid "Exec Only"
-msgstr ""
-" \n"
-"Μόνο Exec"
+msgstr "Μόνο exec"
 
-#: app-select:406
+#: app-select:433
 msgid "Categories Only"
-msgstr "Μόνο Κατηγορίες"
+msgstr "Μόνο κατηγορίες"
 
-#: app-select:428
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Τοπικές εφαρμογές χρηστών"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Εφαρμογές προσωπικού μενού"
+
+#: app-select:455
 msgid ""
 "\n"
 "Displaying filtered results\n"
@@ -113,6 +137,14 @@ msgstr ""
 "\n"
 "Εμφάνιση φιλτραρισμένων αποτελεσμάτων\n"
 
-#: app-select:444
+#: app-select:471
 msgid "  Display Columns  "
 msgstr "Εμφάνιση στηλών"
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Εκτέλεση προγράμματος"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Διαμόρφωση τύπων συσχέτισης MIME"

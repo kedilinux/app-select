@@ -1,3 +1,15 @@
+app-select-antix (2.0.4) unstable; urgency=medium
+
+  * updated hu desktop file
+
+ -- anticapitalista <antix@operamail.com>  Sat, 14 Oct 2023 17:47:17 +0300
+
+app-select-antix (2.0.3) unstable; urgency=medium
+
+  * update translations
+
+ -- anticapitalista <antix@operamail.com>  Wed, 19 Jul 2023 20:13:48 +0300
+
 app-select-antix (2.0.2) unstable; urgency=medium
 
   * 14 locales for app-select-plugins added

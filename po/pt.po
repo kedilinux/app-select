@@ -4,43 +4,39 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Paulo C., 2023
 # anticapitalista <anticapitalista@riseup.net>, 2023
 # José Vieira <jvieira33@sapo.pt>, 2023
 # Hugo Carvalho <hugokarvalho@hotmail.com>, 2023
+# Paulo C., 2023
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-06 16:23+0200\n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
 "PO-Revision-Date: 2023-03-06 14:20+0000\n"
-"Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>, 2023\n"
-"Language-Team: Portuguese (https://www.transifex.com/anticapitalista/teams/10162/pt/)\n"
+"Last-Translator: Paulo C., 2023\n"
+"Language-Team: Portuguese (https://app.transifex.com/anticapitalista/teams/10162/pt/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: pt\n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: app-select:59
+#: app-select:52
 msgid "Successfully updated"
 msgstr "Atualizado com êxito"
 
-#: app-select:68
+#: app-select:61
 msgid "Failed to update"
 msgstr "Falha ao atualizar"
 
-#: app-select:76
+#: app-select:69
 msgid "Type to filter..."
 msgstr "Escreva para filtrar..."
 
-#: app-select:132
-msgid "Run Program"
-msgstr "Executar programa"
-
-#: app-select:177
+#: app-select:166
 msgid ""
 ": could not run custom command\n"
 " "
@@ -48,67 +44,96 @@ msgstr ""
 ": não foi possível executar o comando personalizado\n"
 " "
 
-#: app-select:314
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Impossível obter nome do ficheiro do ícone"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "Impossivel gerar pixbuf a partir de %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr "Ficheiro do Menu Pessoal"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr "Ficheiro customizado do Utilizador"
+
+#: app-select:308
 msgid "Info"
 msgstr "Informação"
 
-#: app-select:314
+#: app-select:308
 msgid "Name"
 msgstr "Nome"
 
-#: app-select:314
+#: app-select:308
 msgid "Generic Name"
 msgstr "Nome genérico"
 
-#: app-select:314
+#: app-select:308
 msgid "Description"
 msgstr "Descrição"
 
-#: app-select:314
+#: app-select:308
 msgid "Exec"
 msgstr "Executável"
 
-#: app-select:314
+#: app-select:308
 msgid "Categories"
 msgstr "Categorias"
 
-#: app-select:344
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "Tipo de ficheiro (MIME)"
+
+#: app-select:341
 msgid "Reload List"
 msgstr "Recarregar lista"
 
-#: app-select:361
+#: app-select:388
 msgid " App Select "
 msgstr "Seleção de aplicações"
 
-#: app-select:383
+#: app-select:410
 msgid "Search / Filter: "
 msgstr "Pesquisar / Filtrar: "
 
-#: app-select:406
+#: app-select:433
 msgid "All"
 msgstr "Todos"
 
-#: app-select:406
+#: app-select:433
 msgid "Name Only"
 msgstr "Apenas nome"
 
-#: app-select:406
+#: app-select:433
 msgid "Generic Name Only"
 msgstr "Apenas nome genérico"
 
-#: app-select:406
+#: app-select:433
 msgid "Description Only"
 msgstr "Apenas descrição"
 
-#: app-select:406
+#: app-select:433
 msgid "Exec Only"
 msgstr "Apenas executável"
 
-#: app-select:406
+#: app-select:433
 msgid "Categories Only"
 msgstr "Apenas categorias"
 
-#: app-select:428
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Apps locais do Utilizador"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Apps do Menu Pessoal"
+
+#: app-select:455
 msgid ""
 "\n"
 "Displaying filtered results\n"
@@ -116,6 +141,14 @@ msgstr ""
 "\n"
 "A mostrar resultados da filtragem\n"
 
-#: app-select:444
+#: app-select:471
 msgid "  Display Columns  "
 msgstr "Mostrar colunas  "
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Executar programa"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Configurar Tipos Mime"

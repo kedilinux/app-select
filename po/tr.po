@@ -1,0 +1,151 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# mahmut özcan <mahmutozcan@protonmail.com>, 2023
+# mahmut özcan <faradundamarti@yandex.com>, 2023
+# Mehmet Akif 9oglu, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: Mehmet Akif 9oglu, 2023\n"
+"Language-Team: Turkish (https://app.transifex.com/anticapitalista/teams/10162/tr/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: app-select:52
+msgid "Successfully updated"
+msgstr "Başarıyla güncellendi"
+
+#: app-select:61
+msgid "Failed to update"
+msgstr "Güncelleme başarısız"
+
+#: app-select:69
+msgid "Type to filter..."
+msgstr "Filtrelemek için yazın..."
+
+#: app-select:166
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ": özel komut çalıştırılamadı"
+
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Simge için dosya adı alınamıyor"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "%s kaynağından pixbuf oluşturulamıyor"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Kişisel Menü Dosyası"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr ": Özel Kullanıcı Dosyası"
+
+#: app-select:308
+msgid "Info"
+msgstr "Bilgi"
+
+#: app-select:308
+msgid "Name"
+msgstr "Ad"
+
+#: app-select:308
+msgid "Generic Name"
+msgstr "Genel Ad"
+
+#: app-select:308
+msgid "Description"
+msgstr "Açıklama"
+
+#: app-select:308
+msgid "Exec"
+msgstr "Çalıştır"
+
+#: app-select:308
+msgid "Categories"
+msgstr "Kategoriler"
+
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "Mime Türü"
+
+#: app-select:341
+msgid "Reload List"
+msgstr "Listeyi Yenile"
+
+#: app-select:388
+msgid " App Select "
+msgstr "Uygulama Seç"
+
+#: app-select:410
+msgid "Search / Filter: "
+msgstr "Ara / Süz:"
+
+#: app-select:433
+msgid "All"
+msgstr "Hepsi"
+
+#: app-select:433
+msgid "Name Only"
+msgstr "Sadece Ad"
+
+#: app-select:433
+msgid "Generic Name Only"
+msgstr "Sadece Genel Ad"
+
+#: app-select:433
+msgid "Description Only"
+msgstr "Sadece Açıklama"
+
+#: app-select:433
+msgid "Exec Only"
+msgstr "Sadece Çalıştır"
+
+#: app-select:433
+msgid "Categories Only"
+msgstr "Sadece Kategori"
+
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Yerel Kullanıcı Uygulamaları"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Kişisel Menü Uygulamaları"
+
+#: app-select:455
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Filtrelenmiş sonuçlar gösteriliyor\n"
+
+#: app-select:471
+msgid "  Display Columns  "
+msgstr "Sütunları Gözter"
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Program Çalıştır"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Mime Türlerini Ayarla"
