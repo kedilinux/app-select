@@ -39,6 +39,8 @@ icon_theme = Gtk.IconTheme.get_default()
 icon_size = 48
 #Change below to set icon for when an icon is missing / cannot be found for the entry
 missing_icon = icon_theme.lookup_icon("application-x-executable", icon_size, 0).get_filename()
+#Change to set the window and tray icon
+identity_icon = "app-launcher"
 
 if not os.path.isfile(config):
     os.system("cp %s %s" % ("/usr/share/app-select/app-select.conf", config))
@@ -386,12 +388,14 @@ class mainWindow(Gtk.Window):
         self.set_size_request(640,480)
         self.set_border_width(10)
         self.set_title(_(" App Select "))
+        self.set_icon_name(identity_icon)
         if desktop:
             self.statusicon = Gtk.StatusIcon()
-            icon_info = self.get_icon("system-search",False)
+            icon_info = self.get_icon(Gio.ThemedIcon.new(identity_icon),False)
             self.statusicon.set_from_pixbuf(icon_info[0])
             self.statusicon.connect("activate", self.toggle_window)
             self.statusicon.connect("popup-menu", self.status_menu)
+            self.statusicon.set_tooltip_text(_(" App Select "))
             self.set_keep_above(True)
             self.set_decorated(False)
             self.maximize()
