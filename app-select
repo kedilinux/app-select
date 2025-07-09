@@ -66,6 +66,12 @@ class Error:
         dlg.destroy()
 
 class mainWindow(Gtk.Window):
+    def dump_cache_dict(self):
+        print(_("Writing cache"))
+        with open(cache_file, "w") as output:
+            for item in cache_dict:
+                output.write(item+"|"+cache_dict[item]+"\n")
+
     def buildsearch(self):
         self.searchentry.set_text("")
         self.searchentry.set_placeholder_text(_("Type to filter..."))
@@ -206,6 +212,15 @@ class mainWindow(Gtk.Window):
 
     def add_item(self, print_info, store, app, iftype):
         appfilename = app.get_filename()
+        if not no_cache:
+            global cache_dict
+            global refresh_cache
+
+            if cache_mtime < os.stat(appfilename).st_mtime:
+                print(_("Updating cache for: %s" % appfilename))
+                refresh_cache = True
+                cache_dict.pop(appfilename)
+
         if not no_cache and appfilename in cache_dict:
             pieces = cache_dict[appfilename].split("|")
             appname = pieces[0]
@@ -239,10 +254,8 @@ class mainWindow(Gtk.Window):
             appmtypes = str(app.get_supported_types())
             appmtypes = appmtypes.replace("'", "").replace("[", "").replace("]", "").replace(",",";")
             if not no_cache:
-                text = open((cache_file), "a")
-                text.write ("%s|%s|%s|%s|%s|%s|%s|%s|%s\n" % (appfilename,appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc,appmtypes)) 
-                text.close()
-                cache_dict[appfilename] = "%s|%s|%s|%s|%s|%s|%s|%s\n" % (appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc,appmtypes)
+                refresh_cache = True
+                cache_dict[appfilename] = "%s|%s|%s|%s|%s|%s|%s|%s" % (appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc,appmtypes)
 
         if (appgname):
             appgname = " (" + appgname + ")"
@@ -296,6 +309,9 @@ class mainWindow(Gtk.Window):
         apps = Gio.app_info_get_all()
         for app in apps:
             self.add_item(False, self.store, app, '')
+            
+        if refresh_cache:
+            self.dump_cache_dict()
         
         store_filter = self.store.filter_new()
         store_filter.set_visible_func(self.visible_cb)
@@ -591,18 +607,21 @@ for o, v in opts:
     elif o in ("--refresh-cache"): refresh_cache = True
     
 if not no_cache:
-    if not os.path.isfile(cache_file) or refresh_cache or os.stat(cache_file).st_mtime < os.stat("/usr/share/applications").st_mtime or os.stat(cache_file).st_mtime < os.stat(os.path.expanduser("~/.local/share/applications/")).st_mtime:
-        print("building or refreshing cache")
+    if not os.path.isfile(cache_file):
         text = open((cache_file), "w")
         text.close()
-
-    for line in open(cache_file, "r"):
-        if len(line.split('|')) < 9: 
-            text = open((cache_file), "w")
-            text.close()
-        else:
-            pieces = line.split('|',1)
-            cache_dict[pieces[0]] = pieces[1].strip("\n")
+        
+    cache_mtime = os.stat(cache_file).st_mtime
+    if refresh_cache:
+        print(_("Refreshing / rebuilding cache"))
+    else:
+        for line in open(cache_file, "r"):
+            if len(line.split('|')) < 9: 
+                print("bad cache line: %s" % line)
+                refresh_cache = True
+            else:  
+                pieces = line.split('|',1)
+                cache_dict[pieces[0]] = pieces[1].strip("\n")
     
 win = mainWindow()
 win.connect("delete-event", Gtk.main_quit)
