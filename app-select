@@ -21,7 +21,6 @@ import argparse
 import sys
 sys.path.append( '/usr/lib/app-select/' )
 import as_mime_editor.main as mime_editor
-import as_keybind_editor.main as keybind_editor
 import gettext
 gettext.install("app-select", "/usr/share/locale")
 ptranslate = gettext.translation('app-select-plugins', "/usr/share/locale", fallback=True)
@@ -47,6 +46,7 @@ identity_icon = "app-launcher"
 
 if not os.path.isdir(config_dir): os.mkdir(config.dir)
 if not os.path.isfile(config): os.system("cp %s %s" % ("/usr/share/app-select/settings.conf", config))
+if os.path.isfile(os.environ['HOME']+"/.config/app-select.conf"): os.rename(os.environ['HOME']+"/.config/app-select.conf", plugins_config)
 if not os.path.isfile(plugins_config): os.system("cp %s %s" % ("/usr/share/app-select/plugins_config.conf", plugins_config))
 
 #Location of cache file 
@@ -413,32 +413,6 @@ class mainWindow(Gtk.Window):
             
         self.refresh_treeview(self, False)
         self.treeview.set_cursor(0)
-        
-    def keybind(self, widget):
-        global cache_dict
-        global cache_file
-        tree_selection = self.treeview.get_selection()
-        (model, pathlist) = tree_selection.get_selected_rows()
-        tree_iter = model.get_iter(pathlist)
-        appname = model.get_value(tree_iter,2)
-        filepath = model.get_value(tree_iter,7)
-        mime_list = model.get_value(tree_iter,11)
-        
-        keybind_editor.mainWindow(mime_list,filepath,appname)
-        if not no_cache:
-            cache_dict.pop(filepath, None)
-            with open(cache_file, 'r', encoding='utf-8') as file:
-                text = file.readlines()
-            file.close()
-            for index, line in enumerate(text):
-                if re.search(filepath, line):
-                    text[index] = ""
-            with open(cache_file, 'w', encoding='utf-8') as file:
-                file.writelines(text)
-            file.close()
-            
-        self.refresh_treeview(self, False)
-        self.treeview.set_cursor(0)
     
     def __init__(self):
         Gtk.Window.__init__(self)
@@ -567,14 +541,8 @@ class mainWindow(Gtk.Window):
         menu_mime.connect("activate", self.mime)
         self.action_menu.append(menu_mime)
         menu_mime.show()
-        
-        menu_keybind = Gtk.MenuItem.new()
-        menu_keybind.set_label(_("Configure Keybind Types"))
-        menu_keybind.connect("activate", self.keybind)
-        self.action_menu.append(menu_keybind)
-        menu_keybind.show()
             
-        for line in open(config, "r"):
+        for line in open(plugins_config, "r"):
             if line.strip() and "#" not in line:
                 item=line.split("|", 1)
                 menu_item = Gtk.MenuItem.new()
