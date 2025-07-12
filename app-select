@@ -252,7 +252,7 @@ class mainWindow(Gtk.Window):
             from xdg.DesktopEntry import DesktopEntry
             #appbaseexec = app.get_executable()
             appname = iftype+app.get_name()
-            appgname = app.get_display_name()
+            appgname = str(DesktopEntry(appfilename).getGenericName())
             appexec = app.get_commandline()
             appterm = str(DesktopEntry(appfilename).getTerminal())
             if appterm.lower() == "true": appterm = True 
