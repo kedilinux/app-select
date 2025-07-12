@@ -216,7 +216,7 @@ class mainWindow(Gtk.Window):
             global cache_dict
             global refresh_cache
 
-            if cache_mtime < os.stat(appfilename).st_mtime:
+            if cache_mtime < os.stat(appfilename).st_mtime and appfilename in cache_dict:
                 print(_("Updating cache for: %s" % appfilename))
                 refresh_cache = True
                 cache_dict.pop(appfilename)
@@ -255,6 +255,7 @@ class mainWindow(Gtk.Window):
             appmtypes = appmtypes.replace("'", "").replace("[", "").replace("]", "").replace(",",";")
             if not no_cache:
                 refresh_cache = True
+                print(_("Adding to cache: %s" % appfilename))
                 cache_dict[appfilename] = "%s|%s|%s|%s|%s|%s|%s|%s" % (appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc,appmtypes)
 
         if (appgname):
@@ -617,11 +618,15 @@ if not no_cache:
     else:
         for line in open(cache_file, "r"):
             if len(line.split('|')) < 9: 
-                print("bad cache line: %s" % line)
+                print(_("Bad cache line [ Corrupted ]: %s" % line))
                 refresh_cache = True
             else:  
                 pieces = line.split('|',1)
-                cache_dict[pieces[0]] = pieces[1].strip("\n")
+                if os.path.isfile(pieces[0]):
+                    cache_dict[pieces[0]] = pieces[1].strip("\n")
+                else:
+                    print(_("Bad cache line [ Missing file ]: %s" % pieces[0]))
+                    refresh_cache = True
     
 win = mainWindow()
 win.connect("delete-event", Gtk.main_quit)
