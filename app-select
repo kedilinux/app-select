@@ -44,10 +44,10 @@ missing_icon = icon_theme.lookup_icon("application-x-executable", icon_size, 0).
 #Change to set the window and tray icon
 identity_icon = "app-launcher"
 
-if not os.path.isdir(config_dir): os.mkdir(config.dir)
+if not os.path.isdir(config_dir): os.mkdir(config_dir)
 if not os.path.isfile(config): os.system("cp %s %s" % ("/usr/share/app-select/settings.conf", config))
 if os.path.isfile(os.environ['HOME']+"/.config/app-select.conf"): os.rename(os.environ['HOME']+"/.config/app-select.conf", plugins_config)
-if not os.path.isfile(plugins_config): os.system("cp %s %s" % ("/usr/share/app-select/plugins_config.conf", plugins_config))
+if not os.path.isfile(plugins_config): os.system("cp %s %s" % ("/usr/share/app-select/app-select.conf", plugins_config))
 
 #Location of cache file 
 cache_file = os.environ['HOME']+"/.cache/app-select"
