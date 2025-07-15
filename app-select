@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #Name: app-select
-#Version: 2.0
+#Version: 2.2
 #Depends: python, Gtk, python-xdg
 #Author: Dave (david@daveserver.info)
 #Purpose: List as many applications installed on the machine as possible 
