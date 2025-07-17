@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #Name: app-select
-#Version: 2.0
+#Version: 2.2
 #Depends: python, Gtk, python-xdg
 #Author: Dave (david@daveserver.info)
 #Purpose: List as many applications installed on the machine as possible 
@@ -32,7 +32,9 @@ term_app = 'desktop-defaults-run -t '
 #Set the default state of the show all columns switch
 switchstate=False
 #Set location of the configuration file
-config = os.environ['HOME']+"/.config/app-select.conf"
+config_dir = os.environ['HOME']+"/.config/app-select/"
+config = config_dir+"settings.conf"
+plugins_config = config_dir+"plugins.conf"
 #Get base icon theme 
 icon_theme = Gtk.IconTheme.get_default()
 #Change below to use a different icon size
@@ -42,8 +44,10 @@ missing_icon = icon_theme.lookup_icon("application-x-executable", icon_size, 0).
 #Change to set the window and tray icon
 identity_icon = "app-launcher"
 
-if not os.path.isfile(config):
-    os.system("cp %s %s" % ("/usr/share/app-select/app-select.conf", config))
+if not os.path.isdir(config_dir): os.mkdir(config_dir)
+#if not os.path.isfile(config): os.system("cp %s %s" % ("/usr/share/app-select/settings.conf", config))
+if os.path.isfile(os.environ['HOME']+"/.config/app-select.conf"): os.rename(os.environ['HOME']+"/.config/app-select.conf", plugins_config)
+if not os.path.isfile(plugins_config): os.system("cp %s %s" % ("/usr/share/app-select/app-select.conf", plugins_config))
 
 #Location of cache file 
 cache_file = os.environ['HOME']+"/.cache/app-select"
@@ -66,6 +70,22 @@ class Error:
         dlg.destroy()
 
 class mainWindow(Gtk.Window):
+    def dump_cache_dict(self):
+        print(_("Writing cache"))
+        with open(cache_file, "w") as output:
+            for item in cache_dict:
+                output.write(item+"|"+cache_dict[item]+"\n")
+
+    def keypress(self,window,key):
+        #print(key.keyval)
+        if key.keyval == 65307:
+            Gtk.main_quit()
+        if key.state & Gdk.ModifierType.CONTROL_MASK:
+            if key.keyval == 102:
+                self.searchentry.grab_focus()
+            if key.keyval == 113:
+                Gtk.main_quit()
+
     def buildsearch(self):
         self.searchentry.set_text("")
         self.searchentry.set_placeholder_text(_("Type to filter..."))
@@ -206,6 +226,15 @@ class mainWindow(Gtk.Window):
 
     def add_item(self, print_info, store, app, iftype):
         appfilename = app.get_filename()
+        if not no_cache:
+            global cache_dict
+            global refresh_cache
+
+            if cache_mtime < os.stat(appfilename).st_mtime and appfilename in cache_dict:
+                print(_("Updating cache for: %s" % appfilename))
+                refresh_cache = True
+                cache_dict.pop(appfilename)
+
         if not no_cache and appfilename in cache_dict:
             pieces = cache_dict[appfilename].split("|")
             appname = pieces[0]
@@ -223,7 +252,7 @@ class mainWindow(Gtk.Window):
             from xdg.DesktopEntry import DesktopEntry
             #appbaseexec = app.get_executable()
             appname = iftype+app.get_name()
-            appgname = app.get_display_name()
+            appgname = str(DesktopEntry(appfilename).getGenericName())
             appexec = app.get_commandline()
             appterm = str(DesktopEntry(appfilename).getTerminal())
             if appterm.lower() == "true": appterm = True 
@@ -239,10 +268,9 @@ class mainWindow(Gtk.Window):
             appmtypes = str(app.get_supported_types())
             appmtypes = appmtypes.replace("'", "").replace("[", "").replace("]", "").replace(",",";")
             if not no_cache:
-                text = open((cache_file), "a")
-                text.write ("%s|%s|%s|%s|%s|%s|%s|%s|%s\n" % (appfilename,appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc,appmtypes)) 
-                text.close()
-                cache_dict[appfilename] = "%s|%s|%s|%s|%s|%s|%s|%s\n" % (appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc,appmtypes)
+                refresh_cache = True
+                print(_("Adding to cache: %s" % appfilename))
+                cache_dict[appfilename] = "%s|%s|%s|%s|%s|%s|%s|%s" % (appname,appgname,appexec,appterm,appcategories,iconinfo[1],appdesc,appmtypes)
 
         if (appgname):
             appgname = " (" + appgname + ")"
@@ -296,6 +324,9 @@ class mainWindow(Gtk.Window):
         apps = Gio.app_info_get_all()
         for app in apps:
             self.add_item(False, self.store, app, '')
+            
+        if refresh_cache:
+            self.dump_cache_dict()
         
         store_filter = self.store.filter_new()
         store_filter.set_visible_func(self.visible_cb)
@@ -389,6 +420,7 @@ class mainWindow(Gtk.Window):
         self.set_border_width(10)
         self.set_title(_(" App Select "))
         self.set_icon_name(identity_icon)
+        self.connect("key-press-event", self.keypress)
         if desktop:
             self.statusicon = Gtk.StatusIcon()
             icon_info = self.get_icon(Gio.ThemedIcon.new(identity_icon),False)
@@ -510,7 +542,7 @@ class mainWindow(Gtk.Window):
         self.action_menu.append(menu_mime)
         menu_mime.show()
             
-        for line in open(config, "r"):
+        for line in open(plugins_config, "r"):
             if line.strip() and "#" not in line:
                 item=line.split("|", 1)
                 menu_item = Gtk.MenuItem.new()
@@ -591,18 +623,25 @@ for o, v in opts:
     elif o in ("--refresh-cache"): refresh_cache = True
     
 if not no_cache:
-    if not os.path.isfile(cache_file) or refresh_cache or os.stat(cache_file).st_mtime < os.stat("/usr/share/applications").st_mtime or os.stat(cache_file).st_mtime < os.stat(os.path.expanduser("~/.local/share/applications/")).st_mtime:
-        print("building or refreshing cache")
+    if not os.path.isfile(cache_file):
         text = open((cache_file), "w")
         text.close()
-
-    for line in open(cache_file, "r"):
-        if len(line.split('|')) < 9: 
-            text = open((cache_file), "w")
-            text.close()
-        else:
-            pieces = line.split('|',1)
-            cache_dict[pieces[0]] = pieces[1].strip("\n")
+        
+    cache_mtime = os.stat(cache_file).st_mtime
+    if refresh_cache:
+        print(_("Refreshing / rebuilding cache"))
+    else:
+        for line in open(cache_file, "r"):
+            if len(line.split('|')) < 9: 
+                print(_("Bad cache line [ Corrupted ]: %s" % line))
+                refresh_cache = True
+            else:  
+                pieces = line.split('|',1)
+                if os.path.isfile(pieces[0]):
+                    cache_dict[pieces[0]] = pieces[1].strip("\n")
+                else:
+                    print(_("Bad cache line [ Missing file ]: %s" % pieces[0]))
+                    refresh_cache = True
     
 win = mainWindow()
 win.connect("delete-event", Gtk.main_quit)
