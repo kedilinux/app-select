@@ -31,7 +31,7 @@ msgstr "Simgeyi görüntüle"
 
 #: app-select.conf:15
 msgid "Open in add-desktop"
-msgstr "Masaüstüne-ekle'de aç"
+msgstr "Masaüstüne-ekle’de aç"
 
 #: app-select.conf:16
 msgid "+ Send icon to the toolbar"

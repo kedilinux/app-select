@@ -52,11 +52,11 @@ msgstr "Kan inte generera pixbuf från %s"
 
 #: app-select:255
 msgid ": Personal Menu File"
-msgstr ""
+msgstr ": Personlig Meny-fil"
 
 #: app-select:257
 msgid ": Custom User File"
-msgstr ""
+msgstr "Anpassad Användar-fil"
 
 #: app-select:308
 msgid "Info"
@@ -124,11 +124,11 @@ msgstr "Enbart Kategorier"
 
 #: app-select:433
 msgid "Local User Apps"
-msgstr ""
+msgstr "Lokala Användar-appar"
 
 #: app-select:433
 msgid "Personal Menu Apps"
-msgstr ""
+msgstr "Personliga Meny-Appar"
 
 #: app-select:455
 msgid ""

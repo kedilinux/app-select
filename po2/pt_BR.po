@@ -31,7 +31,7 @@ msgstr "Visualizar o Ícone"
 
 #: app-select.conf:15
 msgid "Open in add-desktop"
-msgstr "Abrir o Arquivo ‘add-desktop’"
+msgstr "Abrir com o Programa ‘add-desktop’ para Adicionar um Atalho"
 
 #: app-select.conf:16
 msgid "+ Send icon to the toolbar"

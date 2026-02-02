@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-06 16:23+0200\n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
 "PO-Revision-Date: 2023-03-06 14:20+0000\n"
 "Last-Translator: Andrei Stepanov, 2023\n"
 "Language-Team: Russian (https://app.transifex.com/anticapitalista/teams/10162/ru/)\n"
@@ -23,23 +23,19 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: app-select:59
+#: app-select:52
 msgid "Successfully updated"
 msgstr "Успешно обновлено"
 
-#: app-select:68
+#: app-select:61
 msgid "Failed to update"
 msgstr "Не удалось обновить"
 
-#: app-select:76
+#: app-select:69
 msgid "Type to filter..."
 msgstr "Введите для фильтра…"
 
-#: app-select:132
-msgid "Run Program"
-msgstr "Запуск программы"
-
-#: app-select:177
+#: app-select:166
 msgid ""
 ": could not run custom command\n"
 " "
@@ -47,67 +43,96 @@ msgstr ""
 ": не удалось запустить пользовательскую команду\n"
 " "
 
-#: app-select:314
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Не удаётся получить имя файла для значка"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "Не удаётся создать pixbuf из %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Файл личного меню"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr ": Пользовательский файл"
+
+#: app-select:308
 msgid "Info"
 msgstr "Информация"
 
-#: app-select:314
+#: app-select:308
 msgid "Name"
 msgstr "Имя"
 
-#: app-select:314
+#: app-select:308
 msgid "Generic Name"
 msgstr "Общее название"
 
-#: app-select:314
+#: app-select:308
 msgid "Description"
 msgstr "Описание"
 
-#: app-select:314
+#: app-select:308
 msgid "Exec"
 msgstr "Выполнить"
 
-#: app-select:314
+#: app-select:308
 msgid "Categories"
 msgstr "Категории"
 
-#: app-select:344
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "Тип MIME"
+
+#: app-select:341
 msgid "Reload List"
 msgstr "Перезагрузить список"
 
-#: app-select:361
+#: app-select:388
 msgid " App Select "
 msgstr "Выбор приложения"
 
-#: app-select:383
+#: app-select:410
 msgid "Search / Filter: "
 msgstr "Поиск / фильтр: "
 
-#: app-select:406
+#: app-select:433
 msgid "All"
 msgstr "Всех"
 
-#: app-select:406
+#: app-select:433
 msgid "Name Only"
 msgstr "Только имя"
 
-#: app-select:406
+#: app-select:433
 msgid "Generic Name Only"
 msgstr "Только общее название"
 
-#: app-select:406
+#: app-select:433
 msgid "Description Only"
 msgstr "Только описание"
 
-#: app-select:406
+#: app-select:433
 msgid "Exec Only"
 msgstr "Только исполняемый"
 
-#: app-select:406
+#: app-select:433
 msgid "Categories Only"
 msgstr "Только категории"
 
-#: app-select:428
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Локальные приложения пользователя"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Приложения личного меню"
+
+#: app-select:455
 msgid ""
 "\n"
 "Displaying filtered results\n"
@@ -115,6 +140,14 @@ msgstr ""
 "\n"
 "Отображаются результаты для фильтра\n"
 
-#: app-select:444
+#: app-select:471
 msgid "  Display Columns  "
 msgstr "Отображение столбцов"
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Запуск программы"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Настроить MIME-типы"

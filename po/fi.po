@@ -8,39 +8,36 @@
 # Oi Suomi On! <oisuomion@protonmail.com>, 2023
 # asd asd <ekeimaja@gmail.com>, 2023
 # Risto Pärkkä, 2023
+# Kimmo Kujansuu <mrkujansuu@gmail.com>, 2024
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-03-06 16:23+0200\n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
 "PO-Revision-Date: 2023-03-06 14:20+0000\n"
-"Last-Translator: Risto Pärkkä, 2023\n"
-"Language-Team: Finnish (https://www.transifex.com/anticapitalista/teams/10162/fi/)\n"
+"Last-Translator: Kimmo Kujansuu <mrkujansuu@gmail.com>, 2024\n"
+"Language-Team: Finnish (https://app.transifex.com/anticapitalista/teams/10162/fi/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: fi\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: app-select:59
+#: app-select:52
 msgid "Successfully updated"
 msgstr "Päivitys onnistui"
 
-#: app-select:68
+#: app-select:61
 msgid "Failed to update"
 msgstr "Päivitys epäonnistui"
 
-#: app-select:76
+#: app-select:69
 msgid "Type to filter..."
 msgstr "Kirjoita suodattaaksesi..."
 
-#: app-select:132
-msgid "Run Program"
-msgstr "Suorita sovellus"
-
-#: app-select:177
+#: app-select:166
 msgid ""
 ": could not run custom command\n"
 " "
@@ -48,67 +45,96 @@ msgstr ""
 ": ei voinut suorittaa räätälöityä komentoa\n"
 " "
 
-#: app-select:314
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Kuvakkeen tiedostonimeä ei saatavilla"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "Ei voi luoda pixbufia kohteesta %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Oma valikkotiedosto"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr ": Muokattu käyttäjätiedosto"
+
+#: app-select:308
 msgid "Info"
 msgstr "Tiedot"
 
-#: app-select:314
+#: app-select:308
 msgid "Name"
 msgstr "Nimi"
 
-#: app-select:314
+#: app-select:308
 msgid "Generic Name"
 msgstr "Yleinen Nimi"
 
-#: app-select:314
+#: app-select:308
 msgid "Description"
 msgstr "Kuvaus"
 
-#: app-select:314
+#: app-select:308
 msgid "Exec"
 msgstr "Suorita"
 
-#: app-select:314
+#: app-select:308
 msgid "Categories"
 msgstr "Kategoriat"
 
-#: app-select:344
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "Mime-tyyppi"
+
+#: app-select:341
 msgid "Reload List"
 msgstr "Lataa lista uudelleen"
 
-#: app-select:361
+#: app-select:388
 msgid " App Select "
 msgstr "Ohjelmavalinta"
 
-#: app-select:383
+#: app-select:410
 msgid "Search / Filter: "
 msgstr "Hae / suodata:"
 
-#: app-select:406
+#: app-select:433
 msgid "All"
 msgstr "Kaikki"
 
-#: app-select:406
+#: app-select:433
 msgid "Name Only"
 msgstr "Pelkästään Nimi"
 
-#: app-select:406
+#: app-select:433
 msgid "Generic Name Only"
 msgstr "Yleinen Nimi Ainoastaan"
 
-#: app-select:406
+#: app-select:433
 msgid "Description Only"
 msgstr "Pelkästään Kuvaus"
 
-#: app-select:406
+#: app-select:433
 msgid "Exec Only"
 msgstr "Suorita Ainoastaan"
 
-#: app-select:406
+#: app-select:433
 msgid "Categories Only"
 msgstr "Vain kategoriat"
 
-#: app-select:428
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Paikalliset sovellukset"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Omat valikkosovellukset"
+
+#: app-select:455
 msgid ""
 "\n"
 "Displaying filtered results\n"
@@ -116,6 +142,14 @@ msgstr ""
 "\n"
 "Näytetään suodatetut tulokset\n"
 
-#: app-select:444
+#: app-select:471
 msgid "  Display Columns  "
 msgstr "Näytä sarakkeet"
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Suorita sovellus"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Määritä mime-tyypit"

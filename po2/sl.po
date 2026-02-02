@@ -1,0 +1,54 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Arnold Marko <arnold.marko@gmail.com>, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-05-22 14:21+0300\n"
+"PO-Revision-Date: 2023-07-05 16:37+0000\n"
+"Last-Translator: Arnold Marko <arnold.marko@gmail.com>, 2023\n"
+"Language-Team: Slovenian (https://app.transifex.com/anticapitalista/teams/10162/sl/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sl\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+#: app-select.conf:13
+msgid "Open in text editor"
+msgstr "Odpri v urejevalnku besedil"
+
+#: app-select.conf:14
+msgid "View icon"
+msgstr "Prikaži ikono"
+
+#: app-select.conf:15
+msgid "Open in add-desktop"
+msgstr "Odpri v add-desktop"
+
+#: app-select.conf:16
+msgid "+ Send icon to the toolbar"
+msgstr "+ Pošlji ikono v orodno vrstico"
+
+#: app-select.conf:17
+msgid "- Remove this icon from the toolbar (if it is there)"
+msgstr "- Odstrani ikono iz orodne vrstice (če je tam))"
+
+#: app-select.conf:18
+msgid "+ Send app to Personal menu"
+msgstr "+ Pošlji aplikacijo v osebni meni"
+
+#: app-select.conf:19
+msgid "- Remove this app from Personal Menu (if it is there)"
+msgstr "- Odstrani aplikacijo iz osebnega menija (če je tam)"
+
+#: app-select.conf:20
+msgid "+ Send icon to the (zzz) Desktop"
+msgstr "+ Pošlji ikono na (zzz) namizje"

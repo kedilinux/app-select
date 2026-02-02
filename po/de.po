@@ -28,7 +28,7 @@ msgstr ""
 
 #: app-select:52
 msgid "Successfully updated"
-msgstr "Aktualisierung erfolgreich abgeschlossen."
+msgstr "Aktualisierung erfolgreich"
 
 #: app-select:61
 msgid "Failed to update"
@@ -97,7 +97,7 @@ msgstr "Liste neu laden"
 
 #: app-select:388
 msgid " App Select "
-msgstr " Programmauswahl "
+msgstr " Anwendung auswählen"
 
 #: app-select:410
 msgid "Search / Filter: "
