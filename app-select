@@ -76,8 +76,19 @@ class mainWindow(Gtk.Window):
             for item in cache_dict:
                 output.write(item+"|"+cache_dict[item]+"\n")
 
+    def on_focus_out(self, win, event):
+        GLib.timeout_add(150, self.quit_if_unfocused)
+        return False
+
+    def quit_if_unfocused(self):
+        popup_open = (self.searchcombo.props.popup_shown
+                      or self.categorycombo.props.popup_shown
+                      or self.action_menu.get_mapped())
+        if not self.is_active() and not popup_open:
+            Gtk.main_quit()
+        return False
+
     def keypress(self,window,key):
-        #print(key.keyval)
         if key.keyval == 65307:
             Gtk.main_quit()
         if key.state & Gdk.ModifierType.CONTROL_MASK:
@@ -421,6 +432,7 @@ class mainWindow(Gtk.Window):
         self.set_title(_(" App Select "))
         self.set_icon_name(identity_icon)
         self.connect("key-press-event", self.keypress)
+        self.connect("focus-out-event", self.on_focus_out)
         if desktop:
             self.statusicon = Gtk.StatusIcon()
             icon_info = self.get_icon(Gio.ThemedIcon.new(identity_icon),False)
