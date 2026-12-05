@@ -1,0 +1,151 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Paulo C., 2024
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: Paulo C., 2024\n"
+"Language-Team: Galician (https://app.transifex.com/anticapitalista/teams/10162/gl/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: gl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app-select:52
+msgid "Successfully updated"
+msgstr "Actualizado con éxito"
+
+#: app-select:61
+msgid "Failed to update"
+msgstr "Fallou a actualización"
+
+#: app-select:69
+msgid "Type to filter..."
+msgstr "Escriba para filtrar..."
+
+#: app-select:166
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ""
+":non foi posíbel executar o comando personalizado\n"
+" "
+
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Non se pode obter o nome do ficheiro para o icono."
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "Non se pode xerar un pixbuf desde %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Ficheiro de menú persoal"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr ": Ficheiro de usuario personalizado"
+
+#: app-select:308
+msgid "Info"
+msgstr "Información"
+
+#: app-select:308
+msgid "Name"
+msgstr "Nome"
+
+#: app-select:308
+msgid "Generic Name"
+msgstr "Nome xenérico"
+
+#: app-select:308
+msgid "Description"
+msgstr "Descrición"
+
+#: app-select:308
+msgid "Exec"
+msgstr "Exec"
+
+#: app-select:308
+msgid "Categories"
+msgstr "Categorías"
+
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "Tipo MIME"
+
+#: app-select:341
+msgid "Reload List"
+msgstr "Recargar Lista"
+
+#: app-select:388
+msgid " App Select "
+msgstr " App Select "
+
+#: app-select:410
+msgid "Search / Filter: "
+msgstr "Buscar / Filtrar:"
+
+#: app-select:433
+msgid "All"
+msgstr "Todos"
+
+#: app-select:433
+msgid "Name Only"
+msgstr "Só o nome"
+
+#: app-select:433
+msgid "Generic Name Only"
+msgstr "Só nome xenérico"
+
+#: app-select:433
+msgid "Description Only"
+msgstr "Só Descrición"
+
+#: app-select:433
+msgid "Exec Only"
+msgstr "Só Exec"
+
+#: app-select:433
+msgid "Categories Only"
+msgstr "Só Categorías "
+
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Aplicacións de usuario local"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Menú persoal de aplicacións"
+
+#: app-select:455
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Mostrando resultados filtrados\n"
+
+#: app-select:471
+msgid "  Display Columns  "
+msgstr "Mostrar Columnas"
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Executar programa"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Configurar tipos Mime"

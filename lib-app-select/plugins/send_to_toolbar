@@ -1,0 +1,37 @@
+#!/bin/bash
+####GUI script to add a quicklauncher icon to JWM or IceWM toolbar, by PPC and Dave, GPL licence
+
+###Get name of currently used Window Manager
+desktop=$(wmctrl -m)
+[[ $desktop = *"JWM"* ]]&& desktop=JWM
+[[ $desktop = *"icewm"* ]]&& desktop=icewm
+
+#Use app-select to make selection (as an app-select plug-in) 
+     selected="$@"
+     name="$2"
+	 icon="$3"
+	 executable="$4"
+      
+#If a selection was not done, exit
+[[ $selected != *".desktop"* ]] && exit
+
+#Process choice and add entry to JWM or IceWM toolbar- if none of this Window Managers is users, display warning and exit:
+case "$desktop" in
+    JWM)
+         #For this to work in jwm, echo the text after the line that shows the menu (it contains the expression "root:1")
+         #new icons are added to the right of the menu (om the left side of any existing quick launchers)  
+        sed -i "/root:1/a <TrayButton label=\"\" icon=\"$icon\" popup=\"$name\">exec: $executable</TrayButton> " ~/.jwm/tray
+        #restart jwm to see changes
+        jwm -restart 
+    ;;
+    icewm)
+        #add icon to icewm toolbar
+        echo prog \"$name\" $icon $executable >> ~/.icewm/toolbar
+        icewm -r
+   
+    ;;
+    *)
+        yad --center --title="App-select" --text="No compatible window manager found: \n This script works only in IceWM and JWM"
+        exit 1;
+    ;;
+esac

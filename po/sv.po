@@ -1,0 +1,151 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Henry Oquist <henryoquist@nomalm.se>, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: Henry Oquist <henryoquist@nomalm.se>, 2023\n"
+"Language-Team: Swedish (https://app.transifex.com/anticapitalista/teams/10162/sv/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app-select:52
+msgid "Successfully updated"
+msgstr "Lyckad uppdatering"
+
+#: app-select:61
+msgid "Failed to update"
+msgstr "Misslyckades med uppdatering"
+
+#: app-select:69
+msgid "Type to filter..."
+msgstr "Typ att filtrera..."
+
+#: app-select:166
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ""
+": kunde inte köra anpassat kommando\n"
+" "
+
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Kan inte hitta filnamn för ikon"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "Kan inte generera pixbuf från %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Personlig Meny-fil"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr "Anpassad Användar-fil"
+
+#: app-select:308
+msgid "Info"
+msgstr "Info"
+
+#: app-select:308
+msgid "Name"
+msgstr "Namn"
+
+#: app-select:308
+msgid "Generic Name"
+msgstr "Allmänt Namn"
+
+#: app-select:308
+msgid "Description"
+msgstr "Beskrivning"
+
+#: app-select:308
+msgid "Exec"
+msgstr "Exec"
+
+#: app-select:308
+msgid "Categories"
+msgstr "Kategorier"
+
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "Mime-typ"
+
+#: app-select:341
+msgid "Reload List"
+msgstr "Ladda om Lista"
+
+#: app-select:388
+msgid " App Select "
+msgstr "Välj App"
+
+#: app-select:410
+msgid "Search / Filter: "
+msgstr "Sök / Filter: "
+
+#: app-select:433
+msgid "All"
+msgstr "Alla"
+
+#: app-select:433
+msgid "Name Only"
+msgstr "Enbart Namn"
+
+#: app-select:433
+msgid "Generic Name Only"
+msgstr "Enbart Allmänt Namn"
+
+#: app-select:433
+msgid "Description Only"
+msgstr "Enbart Beskrivning"
+
+#: app-select:433
+msgid "Exec Only"
+msgstr "Enbart Exec"
+
+#: app-select:433
+msgid "Categories Only"
+msgstr "Enbart Kategorier"
+
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Lokala Användar-appar"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Personliga Meny-Appar"
+
+#: app-select:455
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Visar filtrerade resultat\n"
+
+#: app-select:471
+msgid "  Display Columns  "
+msgstr "Visa Kolumner"
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Kör Program"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Konfigurera Mime-typer"

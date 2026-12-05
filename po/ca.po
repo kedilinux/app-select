@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Eduard Selma <selma@tinet.cat>, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: Eduard Selma <selma@tinet.cat>, 2023\n"
+"Language-Team: Catalan (https://app.transifex.com/anticapitalista/teams/10162/ca/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ca\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app-select:52
+msgid "Successfully updated"
+msgstr "Actualització satisfactòria "
+
+#: app-select:61
+msgid "Failed to update"
+msgstr "Ha fallat l'actualització"
+
+#: app-select:69
+msgid "Type to filter..."
+msgstr "Tipus a filtrar..."
+
+#: app-select:166
+msgid ""
+": could not run custom command\n"
+" "
+msgstr "no puc executar l'ordre específica"
+
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "No trobo el nom de fitxer per la icona"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "No puc generar el pixbuf de %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Fitxer de Menú Personal"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr ": Fitxer personalitzat d'usuari"
+
+#: app-select:308
+msgid "Info"
+msgstr "Informació"
+
+#: app-select:308
+msgid "Name"
+msgstr "Nom "
+
+#: app-select:308
+msgid "Generic Name"
+msgstr "Nom genèric"
+
+#: app-select:308
+msgid "Description"
+msgstr "Descripció "
+
+#: app-select:308
+msgid "Exec"
+msgstr "Exec"
+
+#: app-select:308
+msgid "Categories"
+msgstr "Categories "
+
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "Tipus MIME"
+
+#: app-select:341
+msgid "Reload List"
+msgstr "Torna a carregar la llista"
+
+#: app-select:388
+msgid " App Select "
+msgstr "Tria l'aplicació"
+
+#: app-select:410
+msgid "Search / Filter: "
+msgstr "Cerca / Filtre:"
+
+#: app-select:433
+msgid "All"
+msgstr "Tots "
+
+#: app-select:433
+msgid "Name Only"
+msgstr "Només nom"
+
+#: app-select:433
+msgid "Generic Name Only"
+msgstr "Només nom genèric"
+
+#: app-select:433
+msgid "Description Only"
+msgstr "Només descripció"
+
+#: app-select:433
+msgid "Exec Only"
+msgstr "Només executable"
+
+#: app-select:433
+msgid "Categories Only"
+msgstr "Només categories"
+
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Aplicacions Locals d'Usuari"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Aplicacions del Menú Personal"
+
+#: app-select:455
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Mostra dels resultats filtrats\n"
+
+#: app-select:471
+msgid "  Display Columns  "
+msgstr "Mostra columnes"
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Executa el programa"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Configura tpus MIME"

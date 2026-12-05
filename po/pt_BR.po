@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# cmenemrs <cmenemrs@gmail.com>, 2023
+# anticapitalista <anticapitalista@riseup.net>, 2023
+# marcelo cripe <marcelocripe@gmail.com>, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: marcelo cripe <marcelocripe@gmail.com>, 2023\n"
+"Language-Team: Portuguese (Brazil) (https://app.transifex.com/anticapitalista/teams/10162/pt_BR/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: app-select:52
+msgid "Successfully updated"
+msgstr "A atualização foi realizada com sucesso"
+
+#: app-select:61
+msgid "Failed to update"
+msgstr "Ocorreu uma falha na atualização"
+
+#: app-select:69
+msgid "Type to filter..."
+msgstr "Digite aqui para pesquisar..."
+
+#: app-select:166
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ""
+": Não foi possível executar o comando personalizado\n"
+" "
+
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Não foi possível obter o nome do arquivo para o ícone"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "Não foi possível gerar os dados da imagem (pixbuf) de %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Arquivo do Menu Pessoal"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr ": Arquivo Personalizado do Usuário"
+
+#: app-select:308
+msgid "Info"
+msgstr "Informações"
+
+#: app-select:308
+msgid "Name"
+msgstr "Nome"
+
+#: app-select:308
+msgid "Generic Name"
+msgstr "Nome Genérico"
+
+#: app-select:308
+msgid "Description"
+msgstr "Descrição"
+
+#: app-select:308
+msgid "Exec"
+msgstr "Executável"
+
+#: app-select:308
+msgid "Categories"
+msgstr "Categorias"
+
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "Tipo do Mime"
+
+#: app-select:341
+msgid "Reload List"
+msgstr "Recarregar a Lista"
+
+#: app-select:388
+msgid " App Select "
+msgstr " Pesquisar Aplicativos com o ‘App Select’ "
+
+#: app-select:410
+msgid "Search / Filter: "
+msgstr "Pesquisar / Filtrar: "
+
+#: app-select:433
+msgid "All"
+msgstr "Todos"
+
+#: app-select:433
+msgid "Name Only"
+msgstr "Apenas pelo Nome"
+
+#: app-select:433
+msgid "Generic Name Only"
+msgstr "Apenas pelo Nome Genérico"
+
+#: app-select:433
+msgid "Description Only"
+msgstr "Apenas pela Descrição"
+
+#: app-select:433
+msgid "Exec Only"
+msgstr "Apenas pelo Executável"
+
+#: app-select:433
+msgid "Categories Only"
+msgstr "Apenas pela Categoria"
+
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Aplicativos Pessoais do Usuário"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Aplicativos do Menu Pessoal"
+
+#: app-select:455
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Exibindo os resultados da pesquisa\n"
+
+#: app-select:471
+msgid "  Display Columns  "
+msgstr "  Exibir em Colunas  "
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Executar o Programa"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Configurar o Tipo do Mime"

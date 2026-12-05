@@ -1,0 +1,153 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# anticapitalista <anticapitalista@riseup.net>, 2023
+# Little Cat, 2023
+# Kempelen <antixhu@netengine.hu>, 2024
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: Kempelen <antixhu@netengine.hu>, 2024\n"
+"Language-Team: Hungarian (https://app.transifex.com/anticapitalista/teams/10162/hu/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hu\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app-select:52
+msgid "Successfully updated"
+msgstr "Sikeresen frissítve"
+
+#: app-select:61
+msgid "Failed to update"
+msgstr "Frissítés nem sikerült"
+
+#: app-select:69
+msgid "Type to filter..."
+msgstr "Írjon a szűréshez..."
+
+#: app-select:166
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ""
+": egyéni parancs futtatása nem sikerült\n"
+" "
+
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Az ikon fájlneve nem található"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "Nem sikerült képet létrehozni ebből: %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Személyes menü fájl"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr ": Egyéni felhasználói fájl"
+
+#: app-select:308
+msgid "Info"
+msgstr "Infó"
+
+#: app-select:308
+msgid "Name"
+msgstr "Név"
+
+#: app-select:308
+msgid "Generic Name"
+msgstr "Általános név"
+
+#: app-select:308
+msgid "Description"
+msgstr "Leírás"
+
+#: app-select:308
+msgid "Exec"
+msgstr "Futtatható"
+
+#: app-select:308
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "MIME típus"
+
+#: app-select:341
+msgid "Reload List"
+msgstr "Lista újratöltése"
+
+#: app-select:388
+msgid " App Select "
+msgstr "Alkalmazásválasztó"
+
+#: app-select:410
+msgid "Search / Filter: "
+msgstr "Keresés / szűrő:"
+
+#: app-select:433
+msgid "All"
+msgstr "Bárhol"
+
+#: app-select:433
+msgid "Name Only"
+msgstr "Csak név"
+
+#: app-select:433
+msgid "Generic Name Only"
+msgstr "Csak általános név"
+
+#: app-select:433
+msgid "Description Only"
+msgstr "Csak leírás"
+
+#: app-select:433
+msgid "Exec Only"
+msgstr "Csak futtatható"
+
+#: app-select:433
+msgid "Categories Only"
+msgstr "Csak kategóriák"
+
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Helyi felhasználói alkalmazások"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Személyes menü alkalmazások"
+
+#: app-select:455
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Szűrt eredmény megjelenítve\n"
+
+#: app-select:471
+msgid "  Display Columns  "
+msgstr "  Oszlopok megjelenítése  "
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Program futtatása"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "MIME típusok beállítása"

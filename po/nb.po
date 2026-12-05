@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# heskjestad <cato@heskjestad.xyz>, 2023
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-07-15 17:09+0300\n"
+"PO-Revision-Date: 2023-03-06 14:20+0000\n"
+"Last-Translator: heskjestad <cato@heskjestad.xyz>, 2023\n"
+"Language-Team: Norwegian Bokmål (https://app.transifex.com/anticapitalista/teams/10162/nb/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nb\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app-select:52
+msgid "Successfully updated"
+msgstr "Oppdatering fullført"
+
+#: app-select:61
+msgid "Failed to update"
+msgstr "Klarte ikke oppdatere"
+
+#: app-select:69
+msgid "Type to filter..."
+msgstr "Skriv for å filtrere …"
+
+#: app-select:166
+msgid ""
+": could not run custom command\n"
+" "
+msgstr ": klarte ikke kjøre selvvalgt kommando"
+
+#: app-select:188
+msgid "Cannot get filename for icon"
+msgstr "Klarte ikke hente filnavn for ikonet"
+
+#: app-select:200
+#, python-format
+msgid "Cannot generate pixbuf from %s"
+msgstr "Kan ikke lage pixbuf fra %s"
+
+#: app-select:255
+msgid ": Personal Menu File"
+msgstr ": Personlig menyfil"
+
+#: app-select:257
+msgid ": Custom User File"
+msgstr ": Tilpasset brukerfil"
+
+#: app-select:308
+msgid "Info"
+msgstr "Info"
+
+#: app-select:308
+msgid "Name"
+msgstr "Navn"
+
+#: app-select:308
+msgid "Generic Name"
+msgstr "Generisk navn"
+
+#: app-select:308
+msgid "Description"
+msgstr "Beskrivelse"
+
+#: app-select:308
+msgid "Exec"
+msgstr "Kjørbar"
+
+#: app-select:308
+msgid "Categories"
+msgstr "Kategorier"
+
+#: app-select:308 app-select:433
+msgid "Mime Type"
+msgstr "MIME-type"
+
+#: app-select:341
+msgid "Reload List"
+msgstr "Last inn liste på ny"
+
+#: app-select:388
+msgid " App Select "
+msgstr "Velg program"
+
+#: app-select:410
+msgid "Search / Filter: "
+msgstr "Søk / filtrer:"
+
+#: app-select:433
+msgid "All"
+msgstr "Alle"
+
+#: app-select:433
+msgid "Name Only"
+msgstr "Kun navn"
+
+#: app-select:433
+msgid "Generic Name Only"
+msgstr "Kun generisk navn"
+
+#: app-select:433
+msgid "Description Only"
+msgstr "Kun beskrivelse"
+
+#: app-select:433
+msgid "Exec Only"
+msgstr "Kun kjørbare"
+
+#: app-select:433
+msgid "Categories Only"
+msgstr "Kun kategorier"
+
+#: app-select:433
+msgid "Local User Apps"
+msgstr "Programmer lokal bruker"
+
+#: app-select:433
+msgid "Personal Menu Apps"
+msgstr "Programmer personlig meny"
+
+#: app-select:455
+msgid ""
+"\n"
+"Displaying filtered results\n"
+msgstr ""
+"\n"
+"Viser filtrerte resultater\n"
+
+#: app-select:471
+msgid "  Display Columns  "
+msgstr "Vis kolonner"
+
+#: app-select:498
+msgid "Run Program"
+msgstr "Kjør program"
+
+#: app-select:504
+msgid "Configure Mime Types"
+msgstr "Sett opp MIME-typer"
