@@ -28,7 +28,7 @@ p_ = ptranslate.gettext
 
 #SETTINGS:
 #Change below to your favourite terminal if not using antix desktop-defaults
-term_app = 'desktop-defaults-run -t '
+term_app = 'lxterminal -e '
 #Set the default state of the show all columns switch
 switchstate=False
 #Set location of the configuration file
