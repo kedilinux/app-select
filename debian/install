@@ -1,5 +1,0 @@
-app-select 			usr/local/bin
-app-select.conf 		usr/share/app-select
-app-select.desktop 	usr/share/applications
-lib-app-select/*  		usr/lib/app-select
-locale/* 				usr/share/locale
