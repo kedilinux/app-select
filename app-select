@@ -195,6 +195,9 @@ class mainWindow(Gtk.Window):
                     os.system(term_app+" "+appexec+" > /dev/null 2>&1 &")
                 else:
                     os.system(appexec+" > /dev/null 2>&1 &")
+                # Close once the program is started (the tray mode in --desktop only hides itself).
+                if not desktop:
+                    Gtk.main_quit()
                 ########################################################
                 #for mtype in Gio.AppInfo.get_supported_types(Gio.DesktopAppInfo.new_from_filename(filepath)):
                 #    print(mtype)
