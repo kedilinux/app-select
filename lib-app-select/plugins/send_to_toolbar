@@ -15,6 +15,24 @@ desktop=$(wmctrl -m)
 #If a selection was not done, exit
 [[ $selected != *".desktop"* ]] && exit
 
+deskicon=$(grep -m1 '^Icon=' "$1" 2>/dev/null | cut -d= -f2-)
+[ -n "$deskicon" ] && icon="$deskicon"
+
+for d in 24x24 32x32 48x48 64x64 96x96 128x128; do
+    png="/usr/share/icons/hicolor/$d/apps/$icon.png"
+    [ -f "$png" ] && { icon="$png"; break; }
+done
+[ -f "/usr/share/pixmaps/$icon.png" ] && icon="/usr/share/pixmaps/$icon.png"
+
+if [ ! -f "$icon" ]; then
+    svg=$(find /usr/share/icons/hicolor /usr/share/icons/Papirus /usr/share/pixmaps \
+        -name "$icon.svg" 2>/dev/null | head -1)
+    if [ -n "$svg" ] && command -v rsvg-convert >/dev/null; then
+        mkdir -p ~/.icewm/icons
+        rsvg-convert -w 48 -h 48 "$svg" -o ~/.icewm/icons/"$icon".png 2>/dev/null && icon=~/.icewm/icons/"$icon".png
+    fi
+fi
+
 #Process choice and add entry to JWM or IceWM toolbar- if none of this Window Managers is users, display warning and exit:
 case "$desktop" in
     JWM)
@@ -26,10 +44,8 @@ case "$desktop" in
     ;;
     icewm)
         #add icon to icewm toolbar
-        #Kedi: the default toolbar lives in /etc/icewm, so a personal copy has to exist before adding to it
         mkdir -p ~/.icewm
         [ -f ~/.icewm/toolbar ] || cp /etc/icewm/toolbar ~/.icewm/toolbar 2>/dev/null || : > ~/.icewm/toolbar
-        #make sure the last line ends with a newline, or the new entry would be glued to it
         [ -n "$(tail -c1 ~/.icewm/toolbar)" ] && echo >> ~/.icewm/toolbar
         echo prog \"$name\" $icon $executable >> ~/.icewm/toolbar
         icewm -r
