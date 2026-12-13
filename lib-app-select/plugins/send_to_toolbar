@@ -26,6 +26,11 @@ case "$desktop" in
     ;;
     icewm)
         #add icon to icewm toolbar
+        #Kedi: the default toolbar lives in /etc/icewm, so a personal copy has to exist before adding to it
+        mkdir -p ~/.icewm
+        [ -f ~/.icewm/toolbar ] || cp /etc/icewm/toolbar ~/.icewm/toolbar 2>/dev/null || : > ~/.icewm/toolbar
+        #make sure the last line ends with a newline, or the new entry would be glued to it
+        [ -n "$(tail -c1 ~/.icewm/toolbar)" ] && echo >> ~/.icewm/toolbar
         echo prog \"$name\" $icon $executable >> ~/.icewm/toolbar
         icewm -r
    

@@ -24,6 +24,9 @@ case "$desktop" in
     ;;
     icewm)
         #add icon to icewm toolbar
+        #Kedi: start from a copy of the default toolbar in /etc/icewm if there is no personal one yet
+        mkdir -p ~/.icewm
+        [ -f ~/.icewm/toolbar ] || cp /etc/icewm/toolbar ~/.icewm/toolbar 2>/dev/null || : > ~/.icewm/toolbar
         sed -i "/$name/d"  ~/.icewm/toolbar
         #restart jwm to see changes
         icewm -r
